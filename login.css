@@ -1,0 +1,459 @@
+/* =========================================================
+   TRANG ĐĂNG NHẬP GOOGLE
+   ========================================================= */
+/* Biến màu --login-* nằm trong tokens.css (nạp trước file này). */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 15% 10%, #3b82f6 0%, transparent 42%),
+    radial-gradient(circle at 85% 85%, #8b5cf6 0%, transparent 40%),
+    linear-gradient(135deg, var(--login-bg-1), var(--login-bg-2) 55%, var(--login-bg-3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--login-text);
+}
+
+.auth-shell {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-container {
+  width: 100%;
+  background: var(--login-card);
+  border: 1px solid var(--login-border);
+  padding: 34px 30px 28px;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(2, 6, 23, 0.4);
+  text-align: center;
+  animation: popIn 0.35s ease both;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.brand {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #4f46e5 60%, #7c3aed);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+}
+
+.brand > img {
+  display: block;
+  width: 50px !important;
+  height: 50px !important;
+  max-width: 50px !important;
+  max-height: 50px !important;
+  flex: 0 0 50px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.login-container h1 {
+  margin: 0 0 18px;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--login-text);
+}
+
+.sub {
+  color: var(--login-muted);
+  font-size: 14px;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--login-border);
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="dark"] .google-btn {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.google-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+}
+
+.google-btn:active {
+  transform: translateY(0);
+}
+
+.google-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.google-btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* ---------- Đăng nhập nhanh bằng tên (tài khoản Khách) ---------- */
+.guest-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+  color: var(--login-muted);
+  font-size: 13px;
+}
+.guest-divider::before,
+.guest-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--login-border);
+}
+
+.guest-box {
+  padding: 16px;
+  border: 1.5px solid var(--login-border);
+  border-radius: 14px;
+  background: var(--login-input);
+}
+
+.campus-picker {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--login-border);
+  border-radius: 14px;
+  background: var(--login-input);
+}
+.campus-picker .note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.guest-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--login-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guest-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1.5px solid var(--login-border);
+  border-radius: 10px;
+  background: var(--login-card);
+  color: var(--login-text);
+  font: inherit;
+  font-size: 15px;
+}
+.guest-input::placeholder { color: var(--login-muted); opacity: 0.8; }
+.guest-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus);
+}
+.guest-label-gap { margin-top: 12px; }
+
+.guest-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+.guest-btn:hover { background: var(--primary-dark); }
+.guest-btn:disabled { opacity: 0.65; cursor: wait; }
+
+.guest-box .note { margin-top: 10px; }
+
+.guest-saved {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--login-border);
+  border-radius: 14px;
+  background: var(--login-input);
+}
+
+.guest-saved-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guest-saved-btn {
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--primary);
+  background: var(--login-card);
+  color: var(--primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.guest-saved-btn:hover {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.note {
+  margin: 16px 0 0;
+  color: var(--login-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.note b {
+  color: var(--login-text);
+}
+
+.msg {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  min-height: 0;
+}
+
+.msg.error {
+  color: var(--login-error-text);
+  background: var(--login-error-bg);
+  border: 1px solid var(--login-error-border);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.msg.success {
+  color: var(--login-success-text);
+  background: var(--login-success-bg);
+  border: 1px solid var(--login-success-border);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.copy-link-btn {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--login-copy-border);
+  background: var(--login-copy-bg);
+  color: var(--login-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-link-btn:hover {
+  background: var(--login-copy-hover);
+}
+
+.credit {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 16px 0 0;
+  user-select: none;
+}
+
+/* ---------- Trạng thái chờ duyệt ---------- */
+.hidden {
+  display: none !important;
+}
+
+.pending-avatar {
+  width: 84px;
+  height: 84px;
+  margin: 4px auto 14px;
+  border-radius: 9999px;
+  padding: 3px;
+  background: linear-gradient(135deg, #2563eb, #8b5cf6);
+}
+
+.pending-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 3px solid var(--login-card);
+  background: var(--login-input);
+}
+
+#pendingName {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--login-text);
+}
+
+#pendingEmail {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--login-muted);
+  word-break: break-all;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.status-pill.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pill.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+html[data-theme="dark"] .status-pill.pending {
+  background: #3a2a0d;
+  color: #fcd34d;
+}
+html[data-theme="dark"] .status-pill.rejected {
+  background: #3a1418;
+  color: #fca5a5;
+}
+html[data-theme="dark"] .status-pill.approved {
+  background: #10231a;
+  color: #86efac;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.row button {
+  flex: 1;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.row button:hover {
+  background: #1d4ed8;
+}
+
+.row button.ghost {
+  background: transparent;
+  border: 1.5px solid var(--login-border);
+  color: var(--login-text);
+}
+
+.row button.ghost:hover {
+  background: var(--login-input);
+}
+
+/* ---------- Nút đổi sáng/tối (44x44, dễ thấy trên nền gradient) ---------- */
+html body .theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;   /* khớp theme.css, không bị co trên mobile */
+  min-height: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, .75);
+  background: rgba(255, 255, 255, .28);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(2, 6, 23, .35), inset 0 1px 0 rgba(255, 255, 255, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  z-index: 30;       /* luôn nằm trên .auth-shell */
+}
+
+/* theme.css có .icon{width:1em;height:1em} — selector này thắng để giữ icon 22px,
+   màu trắng cố định ở cả 2 theme (moon sáng / sun tối). */
+html body .theme-toggle .icon {
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, .65));
+}
+
+html body .theme-toggle:hover {
+  background: rgba(255, 255, 255, .42);
+  border-color: rgba(255, 255, 255, .95);
+}
+
+@media (max-width: 420px) {
+  .login-container {
+    padding: 28px 20px 22px;
+    border-radius: 16px;
+  }
+  .row {
+    flex-direction: column;
+  }
+}

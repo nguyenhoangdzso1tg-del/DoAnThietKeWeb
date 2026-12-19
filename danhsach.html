@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-init.js"></script>
+  <script src="icons.js"></script>
+  <script src="config.js"></script>
+  
+  <title>Danh sách vi phạm</title>
+  <style>
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #48556a;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 0;
+    overflow: clip; /* KHÔNG tạo vùng cuộn -> sticky vẫn chạy */
+    box-shadow: 0 10px 25px rgba(73, 68, 68, 0.45);
+  }
+
+  thead {
+    background: #22419e;
+    color: white;
+  }
+  th, td {
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* Header dính phía trên khi cuộn danh sách */
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #22419e;
+    box-shadow: inset 0 -2px 0 rgba(255,255,255,0.25), 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  @media (min-width: 768px) {
+    #listTable tbody tr:nth-child(even) td:nth-child(2),
+    #listTable tbody tr:nth-child(even) td:nth-child(3) {
+      background: #f8fafc;
+    }
+
+    #listTable tbody tr:hover td:nth-child(2),
+    #listTable tbody tr:hover td:nth-child(3) {
+      background: #e0f2fe;
+    }
+
+    #listTable tbody tr.selected-row td:nth-child(2),
+    #listTable tbody tr.selected-row td:nth-child(3) {
+      background: #fee2e2;
+    }
+
+    html[data-theme="dark"] #listTable tbody tr:nth-child(even) td:nth-child(2),
+    html[data-theme="dark"] #listTable tbody tr:nth-child(even) td:nth-child(3) {
+      background: #0f1a2b;
+    }
+
+    html[data-theme="dark"] #listTable tbody tr:hover td:nth-child(2),
+    html[data-theme="dark"] #listTable tbody tr:hover td:nth-child(3) {
+      background: #16243a;
+    }
+
+    html[data-theme="dark"] #listTable tbody tr.selected-row td:nth-child(2),
+    html[data-theme="dark"] #listTable tbody tr.selected-row td:nth-child(3) {
+      background: #3b1d24;
+    }
+  }
+
+  tbody tr:hover {
+    background: #e0f2fe;
+    transition: 0.2s;
+  }
+
+  tbody tr.selected-row {
+    background: #fee2e2 !important;
+  }
+
+  .row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-delete,
+  .btn-edit {
+    background: #ef4444;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 8px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .btn-edit { background: #2563eb; line-height: 0; }
+  .btn-edit svg { width: 16px; height: 16px; display: block; }
+  .btn-delete:hover { background: #dc2626; }
+  .btn-edit:hover { background: #1d4ed8; }
+
+  /* ===== Modal sửa nhanh vi phạm (admin / quản lí) ===== */
+  .edit-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .edit-box {
+    box-sizing: border-box;
+    width: min(100%, 460px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--theme-card, #fff);
+    color: var(--theme-text, #0f172a);
+    border: 1px solid var(--theme-border, #e2e8f0);
+    border-radius: var(--radius, 16px);
+    box-shadow: var(--shadow, 0 24px 60px rgba(15, 23, 42, 0.35));
+    font-family: inherit;
+  }
+  .edit-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+  .edit-info { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--theme-muted, #475569); }
+  .edit-label { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 600; }
+  .edit-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid var(--theme-border, #cbd5e1);
+    border-radius: 12px;
+    background: var(--theme-input, #f8fafc);
+    color: var(--theme-text, #0f172a);
+  }
+  .edit-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .edit-chip {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--theme-border, #cbd5e1);
+    border-radius: 999px;
+    background: var(--theme-input, #f8fafc);
+    color: var(--theme-text, #0f172a);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+  }
+  .edit-chip input { width: 16px; height: 16px; margin: 0; accent-color: #2563eb; cursor: pointer; }
+  .edit-chip.is-checked { border-color: #2563eb; background: rgba(37, 99, 235, 0.12); color: #1d4ed8; font-weight: 600; }
+  html[data-theme="dark"] .edit-chip.is-checked { color: #93c5fd; }
+  .edit-error { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #dc2626; }
+  .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .edit-btn-cancel,
+  .edit-btn-save {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .edit-btn-cancel { border: 1px solid var(--theme-border, #cbd5e1); background: var(--theme-input, #f8fafc); color: var(--theme-text, #334155); }
+  .edit-btn-save { border: 1px solid #2563eb; background: #2563eb; color: #fff; }
+  .edit-btn-save:hover { background: #1d4ed8; }
+  .edit-btn-save:disabled { opacity: 0.6; cursor: default; }
+
+  .empty {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+  }
+/* ===== Bộ lọc & thao tác: mọi nút / ô chọn dùng chung một kích thước ===== */
+.filter-box {
+  --ctl-h: 44px;
+  --ctl-font: 14px;
+  --ctl-pad-x: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.filter-box .left {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+.filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.quick-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Nút (kể cả <summary> của menu Thao tác): cùng chiều cao, cỡ chữ, padding */
+.filter-box .filter-btn,
+.filter-box .btn-confirm-delete,
+.filter-box .btn-cancel-select {
+  box-sizing: border-box;
+  height: var(--ctl-h);
+  min-height: var(--ctl-h);
+  margin: 0;
+  padding: 0 var(--ctl-pad-x);
+  font-family: inherit;
+  font-size: var(--ctl-font);
+  font-weight: 600;
+  line-height: 1;
+  border: none;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.filter-box .filter-btn {
+  display: inline-flex;
+  background: #2858c7;
+  color: #fff;
+  cursor: pointer;
+}
+.filter-box .filter-btn:hover { background: #2a41b1; }
+.filter-box .filter-btn.gray { background: #245ca6; }
+.filter-box .filter-btn.gray:hover { background: #204983; }
+.filter-box .filter-btn.green { background: #059669; }
+.filter-box .filter-btn.green:hover { background: #047857; }
+.filter-box .filter-btn.red { background: #dc2626; }
+.filter-box .filter-btn.red:hover { background: #b91c1c; }
+
+/* Ô ngày / tháng / select: cùng chiều cao với nút */
+#filterDate,
+#filterMonth,
+.filter-box .filter-select {
+  box-sizing: border-box;
+  height: var(--ctl-h);
+  min-height: var(--ctl-h);
+  margin: 0;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--ctl-font);
+  font-weight: 500;
+  border: 1px solid var(--theme-border, #cbd5e1);
+  border-radius: var(--soft-radius, 14px);
+  background: var(--theme-input, #fff);
+  color: var(--theme-text, #0f172a);
+}
+#filterDate,
+#filterMonth {
+  width: 170px;
+  flex: 0 0 170px;
+  padding: 0 12px;
+}
+#filterDate { min-width: 170px; }
+.filter-box .filter-select { width: 190px; max-width: 190px; }
+
+#actionMenu > summary { list-style: none; cursor: pointer; }
+#actionMenu > summary::-webkit-details-marker { display: none; }
+.btn-confirm-delete {
+  display: none;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
+}
+.btn-confirm-delete:hover { background: #b91c1c; }
+.btn-confirm-delete.show { display: inline-flex; }
+
+.btn-cancel-select {
+  display: none;
+  background: #64748b;
+  color: #fff;
+  cursor: pointer;
+}
+.btn-cancel-select:hover { background: #475569; }
+.btn-cancel-select.show { display: inline-flex; }
+
+.col-select {
+  width: 40px;
+  display: none;
+}
+.col-select.show {
+  display: table-cell;
+}
+
+.select-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #ef4444;
+}
+
+#selectAllWrap {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ctl-h);
+  font-size: var(--ctl-font);
+  color: var(--theme-text, #334155);
+}
+#selectAllWrap.show {
+  display: inline-flex;
+}
+
+/* ===== Thanh trên cùng (quay lại / hồ sơ / quản trị) ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.topbar .btn { margin-bottom: 0 !important; }
+.topbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.top-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.topbar .back {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.top-link:hover { background: #eff6ff; }
+html[data-theme="dark"] .top-link {
+  background: #111c2e !important;
+  border-color: #25324a !important;
+  color: #e5edf7 !important;
+}
+html[data-theme="dark"] .top-link:hover { background: #16243a !important; }
+
+/* Bảng nằm trong khung cuộn bo tròn (dùng chung style.css) */
+.table-scroll {
+  border-radius: 0;
+}
+.table-scroll > table {
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  body { padding: 14px; }
+  h2 { font-size: 18px; margin: 12px 0 16px; }
+}
+</style>
+  <script src="ui.js"></script>
+  <script src="app-shell.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <a href="index.html" class="back">
+    <svg class="icon icon-arrow-left" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg> Về trang chính
+  </a>
+  <div class="topbar-right">
+    <a href="profile.html" class="top-link" aria-label="Hồ sơ" title="Hồ sơ">
+      <svg class="icon icon-user" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg><span>Hồ sơ</span>
+    </a>
+    <a href="admin.html" class="top-link" data-admin-only style="display:none;" aria-label="Quản trị" title="Quản trị">
+      <svg class="icon icon-users-gear" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM0 298.7C0 310.4 9.6 320 21.3 320H234.7c.2 0 .4 0 .7 0c-26.6-23.5-43.3-57.8-43.3-96c0-7.6 .7-15 1.9-22.3c-13.6-6.3-28.7-9.7-44.6-9.7H106.7C47.8 192 0 239.8 0 298.7zM320 320c24 0 45.9-8.8 62.7-23.3c2.5-3.7 5.2-7.3 8-10.7c2.7-3.3 5.7-6.1 9-8.3C410 262.3 416 243.9 416 224c0-53-43-96-96-96s-96 43-96 96s43 96 96 96zm65.4 60.2c-10.3-5.9-18.1-16.2-20.8-28.2H261.3C187.7 352 128 411.7 128 485.3c0 14.7 11.9 26.7 26.7 26.7H455.2c-2.1-5.2-3.2-10.9-3.2-16.4v-3c-1.3-.7-2.7-1.5-4-2.3l-2.6 1.5c-16.8 9.7-40.5 8-54.7-9.7c-4.5-5.6-8.6-11.5-12.4-17.6l-.1-.2-.1-.2-2.4-4.1-.1-.2-.1-.2c-3.4-6.2-6.4-12.6-9-19.3c-8.2-21.2 2.2-42.6 19-52.3l2.7-1.5c0-.8 0-1.5 0-2.3s0-1.5 0-2.3l-2.7-1.5zM533.3 192H490.7c-15.9 0-31 3.5-44.6 9.7c1.3 7.2 1.9 14.7 1.9 22.3c0 17.4-3.5 33.9-9.7 49c2.5 .9 4.9 2 7.1 3.3l2.6 1.5c1.3-.8 2.6-1.6 4-2.3v-3c0-19.4 13.3-39.1 35.8-42.6c7.9-1.2 16-1.9 24.2-1.9s16.3 .6 24.2 1.9c22.5 3.5 35.8 23.2 35.8 42.6v3c1.3 .7 2.7 1.5 4 2.3l2.6-1.5c16.8-9.7 40.5-8 54.7 9.7c2.3 2.8 4.5 5.8 6.6 8.7c-2.1-57.1-49-102.7-106.6-102.7zm91.3 163.9c6.3-3.6 9.5-11.1 6.8-18c-2.1-5.5-4.6-10.8-7.4-15.9l-2.3-4c-3.1-5.1-6.5-9.9-10.2-14.5c-4.6-5.7-12.7-6.7-19-3l-2.9 1.7c-9.2 5.3-20.4 4-29.6-1.3s-16.1-14.5-16.1-25.1v-3.4c0-7.3-4.9-13.8-12.1-14.9c-6.5-1-13.1-1.5-19.9-1.5s-13.4 .5-19.9 1.5c-7.2 1.1-12.1 7.6-12.1 14.9v3.4c0 10.6-6.9 19.8-16.1 25.1s-20.4 6.6-29.6 1.3l-2.9-1.7c-6.3-3.6-14.4-2.6-19 3c-3.7 4.6-7.1 9.5-10.2 14.6l-2.3 3.9c-2.8 5.1-5.3 10.4-7.4 15.9c-2.6 6.8 .5 14.3 6.8 17.9l2.9 1.7c9.2 5.3 13.7 15.8 13.7 26.4s-4.5 21.1-13.7 26.4l-3 1.7c-6.3 3.6-9.5 11.1-6.8 17.9c2.1 5.5 4.6 10.7 7.4 15.8l2.4 4.1c3 5.1 6.4 9.9 10.1 14.5c4.6 5.7 12.7 6.7 19 3l2.9-1.7c9.2-5.3 20.4-4 29.6 1.3s16.1 14.5 16.1 25.1v3.4c0 7.3 4.9 13.8 12.1 14.9c6.5 1 13.1 1.5 19.9 1.5s13.4-.5 19.9-1.5c7.2-1.1 12.1-7.6 12.1-14.9v-3.4c0-10.6 6.9-19.8 16.1-25.1s20.4-6.6 29.6-1.3l2.9 1.7c6.3 3.6 14.4 2.6 19-3c3.7-4.6 7.1-9.4 10.1-14.5l2.4-4.2c2.8-5.1 5.3-10.3 7.4-15.8c2.6-6.8-.5-14.3-6.8-17.9l-3-1.7c-9.2-5.3-13.7-15.8-13.7-26.4s4.5-21.1 13.7-26.4l3-1.7zM472 384a40 40 0 1 1 80 0 40 40 0 1 1 -80 0z"/></svg><span>Quản trị</span>
+    </a>
+  </div>
+</div>
+
+<h2>Danh sách vi phạm — <span id="cosoTitle" style="color:#2563eb;">…</span></h2>
+<div class="filter-box">
+  <div class="left">
+    <!-- ⭐ Hàng 1: Lọc theo ngày (chính) -->
+    <div class="filter-row">
+      <input type="date" id="filterDate" title="Chọn ngày để lọc">
+      <button class="filter-btn" id="btnFilter">Lọc</button>
+      <button class="filter-btn gray" id="btnClear">Tất cả</button>
+      <div class="quick-range" role="group" aria-label="Lọc nhanh theo khoảng ngày">
+        <button type="button" class="filter-btn gray" data-range="today">Hôm nay</button>
+        <button type="button" class="filter-btn gray" data-range="week">Tuần này</button>
+        <button type="button" class="filter-btn gray" data-range="month">Tháng này</button>
+      </div>
+    </div>
+
+    <!-- ⭐ Hàng 2: Lọc chi tiết (lớp + vi phạm) - Làm việc CÙNG với ngày đã chọn -->
+    <div class="filter-row">
+      <select id="filterLop" class="filter-select" aria-label="Lọc theo lớp">
+        <option value="">Tất cả lớp</option>
+      </select>
+      <select id="filterType" class="filter-select" aria-label="Lọc theo loại vi phạm">
+        <option value="">Tất cả vi phạm</option>
+        <option value="Đi trễ">Đi trễ</option>
+        <option value="Mang dép">Mang dép</option>
+        <option value="Hút thuốc">Hút thuốc</option>
+        <option value="Sai đồng phục">Sai đồng phục</option>
+        <option value="Không thẻ sinh viên">Không thẻ sinh viên</option>
+        <option value="Vắng có phép">Vắng có phép</option>
+        <option value="Vắng không phép">Vắng không phép</option>
+        <option value="Vắng chào cờ">Vắng chào cờ</option>
+      </select>
+      <span id="filterInfo" style="font-size: 13px; color: var(--theme-muted); display:none;">
+        📌 Đang lọc kết hợp
+      </span>
+    </div>
+
+    <!-- ⭐ Hàng 3: Thao tác (Admin) - Xuất Excel & Xóa -->
+    <div class="filter-row" id="adminActions" style="display:none;">
+      <!-- Nhóm: Xuất/Xóa tháng -->
+      <input type="month" id="filterMonth" title="Chọn tháng (VD: 2026-10)">
+      <button type="button" class="filter-btn green" id="btnExportMonth" title="Xuất Excel toàn bộ vi phạm trong tháng">Xuất tháng</button>
+      <button type="button" class="filter-btn red" id="btnDeleteMonth">Xóa tháng</button>
+      
+      <!-- Menu thao tác khác -->
+      <details class="u-menu" id="actionMenu">
+        <summary class="filter-btn gray">Thao tác</summary>
+        <div class="u-menu-list">
+          <!-- Xuất Excel theo filter hiện tại -->
+          <button type="button" class="filter-btn green" id="btnExport"
+            style="display:none;">Xuất Excel (đang lọc)</button>
+          <button type="button" class="filter-btn green" id="btnExportSang"
+            style="display:none;">Xuất buổi sáng</button>
+          <button type="button" class="filter-btn green" id="btnExportChieu"
+            style="display:none;">Xuất buổi chiều</button>
+          <!-- Xóa nhiều -->
+          <button class="filter-btn red" id="btnTrash" title="Xóa nhiều" style="display:none;">Xóa nhiều</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- ⭐ Hàng 4: Chế độ chọn nhiều -->
+    <div class="filter-row" id="selectionTools">
+      <span id="selectAllWrap">
+        <input type="checkbox" id="selectAll" class="select-checkbox">
+        <label for="selectAll">Chọn tất cả</label>
+      </span>
+      <button class="btn-confirm-delete" id="btnConfirmDelete">
+        <svg class="icon icon-trash-can" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0H284.2c12.1 0 23.2 6.8 28.6 17.7L320 32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 96 0 81.7 0 64S14.3 32 32 32h96l7.2-14.3zM32 128H416V448c0 35.3-28.7 64-64 64H96c-35.3 0-64-28.7-64-64V128zm96 64c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16V432c0 8.8 7.2 16 16 16s16-7.2 16-16V208c0-8.8-7.2-16-16-16z"/></svg> Xóa đã chọn (<span id="selectedCount">0</span>)
+      </button>
+      <button class="btn-cancel-select" id="btnCancelSelect">
+        <svg class="icon icon-xmark" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg> Hủy
+      </button>
+    </div>
+  </div>
+  <div id="paginationTop"></div>
+</div>
+
+<div class="table-tools">
+  <span id="pageInfo" role="status" aria-live="polite">Đang tải…</span>
+  <label for="perPageSelect">Số dòng/trang:
+    <select id="perPageSelect" aria-label="Số dòng mỗi trang">
+      <option value="25">25</option>
+      <option value="50" selected>50</option>
+      <option value="100">100</option>
+    </select>
+  </label>
+</div>
+
+<div class="table-scroll data-scroll">
+  <table id="listTable" class="data-table">
+    <thead>
+    <tr>
+      <th class="col-select" id="thSelect">
+        <input type="checkbox" id="selectAllHeader" class="select-checkbox" title="Chọn tất cả trang này">
+      </th>
+      <th>Mã SV</th>
+      <th>Họ tên</th>
+      <th>Lớp</th>
+      <th>Khóa</th>
+      <th>Khoa</th>
+      <th>Ngày</th>
+      <th>Buổi</th>
+      <th>Vi phạm</th>
+      <th>Thời gian nhập</th>
+      <th>Người nhập</th>
+      <th id="thActions">Thao tác</th>
+    </tr>
+  </thead>
+
+    <tbody id="list"></tbody>
+  </table>
+</div>
+<div id="pagination" style="margin-top:20px; text-align:right;"></div>
+
+<style>
+/* ===== Responsive: mọi nút / ô điều khiển giữ cùng kích thước ===== */
+
+@media (max-width: 768px) {
+  .filter-box {
+    --ctl-font: 13px;
+    --ctl-pad-x: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .filter-box .left {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-row {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  .filter-row:first-child {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #filterDate {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  .filter-row .filter-btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .quick-range {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .filter-row:nth-child(2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #filterInfo {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .filter-box .filter-select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0 10px;
+  }
+  /* Hàng Admin: chọn tháng chiếm cả hàng, 3 nút chia đều 1 hàng */
+  #adminActions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+  #adminActions #filterMonth {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    flex: none;
+  }
+  #actionMenu {
+    justify-self: stretch;
+    align-self: center;
+    width: 100%;
+    min-width: 0;
+  }
+  #actionMenu .u-menu-list {
+    min-width: 220px;
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    left: auto;
+    right: 0;
+  }
+  #selectionTools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #selectAllWrap {
+    grid-column: 1 / -1;
+  }
+  #selectionTools .btn-confirm-delete,
+  #selectionTools .btn-cancel-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* iOS: input ngày/tháng tôn trọng chiều cao cố định */
+@supports (-webkit-touch-callout: none) {
+  #filterDate,
+  #filterMonth {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@media (min-width: 769px) {
+  #actionMenu .u-menu-list {
+    min-width: 340px;
+  }
+}
+</style>
+<script type="module" src="list.js"></script>
+<div id="undoToast" role="status" aria-live="polite" style="
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #4d5461;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  display: none;
+  z-index: 999;
+">
+  Đã xóa vi phạm
+  <button type="button" id="undoDeleteBtn" style="
+    margin-left:10px;
+    background:#22c55e;
+    border:none;
+    padding:10px 20px;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+  ">Hoàn tác</button>
+</div>
+<div class="credit mobile-credit">Nguyễn Hoàng THUD3 9+K5</div>
+</body>
+</html>

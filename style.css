@@ -1,0 +1,1834 @@
+/* ===== GLOBAL ===== */
+/* Token màu được định nghĩa tập trung trong tokens.css (nạp trước file này). */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== NÚT QUAY LẠI ===== */
+.btn,
+.btn-base,
+.btn-export,
+.filter-btn,
+.btn-add-dd,
+.btn-delete,
+.btn-trash,
+.btn-confirm-delete,
+.btn-cancel-select,
+.google-btn,
+.ai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  padding: 10px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+.btn {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  background: var(--primary);
+  color: #fff;
+}
+.btn:hover {
+  background: #275596;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 18px rgba(37, 99, 235, 0.2);
+}
+
+/* ===== NÚT SIDEBAR ===== */
+.btn-base {
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 16px;
+  margin-top: 10px;
+  font-size: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 12px;
+  color: #ffffff;
+  background: #0f766e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 14px rgba(15, 23, 42, 0.12);
+}
+
+.btn-base:hover:not(:disabled) {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 18px rgba(15, 23, 42, 0.18);
+}
+
+.btn-base:active {
+  transform: translateY(0);
+}
+
+.btn-base:disabled,
+.btn-base:disabled:hover {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  filter: none;
+  transform: none !important;
+}
+
+.btn-home {
+  background: var(--btn-home) !important;
+}
+.btn-profile {
+  background: var(--btn-profile) !important;
+}
+.btn-admin {
+  background: var(--btn-admin) !important;
+}
+
+.btn-home:hover,
+.btn-profile:hover,
+.btn-admin:hover {
+  filter: brightness(0.88);
+}
+
+/* ===== NÚT SIDEBAR – TRẺ TRUNG, 4 nút khác màu chủ đạo ===== */
+.btn-back,
+.btn-send,
+.btn-yellow,
+.btn-calendar,
+.btn-stage {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.82) !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px rgba(15, 23, 42, 0.14);
+}
+
+/* Quay lại – xanh dương (giữ màu chủ đạo) */
+.btn-back {
+  background: var(--btn-back) !important;
+}
+.btn-back:hover {
+  background: var(--btn-back-hover) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(37, 99, 235, 0.22);
+}
+
+/* Gửi – xanh lá (giữ màu chủ đạo) */
+.btn-send {
+  background: var(--btn-send) !important;
+}
+.btn-send:hover {
+  background: var(--btn-send-hover) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(22, 163, 74, 0.22);
+}
+
+/* Danh sách vi phạm – đỏ */
+.btn-yellow{
+  background: var(--btn-yellow) !important;
+  color: #ffffff !important;
+}
+.btn-yellow:hover{
+  background: var(--btn-yellow-hover) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(234, 51, 51, 0.22);
+}
+
+/* Lịch vi phạm – hồng */
+.btn-calendar {
+  background: var(--btn-calendar) !important;
+  color: #ffffff !important;
+}
+.btn-calendar:hover {
+  background: var(--btn-calendar-hover) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(234, 12, 171, 0.22);
+}
+
+/* Gửi vào danh sách (chờ gửi) – xanh ngọc */
+.btn-stage {
+  background: var(--btn-stage) !important;
+}
+.btn-stage:hover {
+  background: var(--btn-stage-hover) !important;
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px rgba(8, 145, 178, 0.22);
+}
+.btn-export {
+  margin-top: 12px;
+  background: #379352;
+  color: #fff;
+  border: 1px solid rgba(22, 101, 52, 0.15);
+  box-shadow: 0 8px 18px rgba(55, 147, 82, 0.18);
+}
+.btn-export:hover {
+  background: #1b6132;
+  transform: translateY(-1px);
+}
+.btn-export.orange {
+  background: var(--warning);
+  border-color: rgba(146, 64, 14, 0.12);
+  box-shadow: 0 8px 18px rgba(217, 119, 6, 0.2);
+}
+.btn-export.orange:hover {
+  background: #b45309;
+}
+.btn-export.gray {
+  background: #64748b;
+  border-color: rgba(51, 65, 85, 0.15);
+  box-shadow: 0 8px 18px rgba(100, 116, 139, 0.18);
+}
+.btn-export.gray:hover {
+  background: #475569;
+}
+
+.filter-btn {
+  background: var(--primary);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 18px rgba(37, 99, 235, 0.18);
+}
+.filter-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+.filter-btn.gray {
+  background: #64748b;
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 18px rgba(100, 116, 139, 0.18);
+}
+.filter-btn.gray:hover {
+  background: #475569;
+}
+
+.export-wrapper {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* ===== SIDEBAR TITLE ===== */
+.title {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 14px 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 8px;
+}
+
+/* ===== CALENDAR PAGE LAYOUT (TRÊN - DƯỚI) ===== */
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 20px 24px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Lịch nằm trên, căn giữa, gọn */
+.calendar-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+/* Dòng cơ sở trên đầu lịch */
+.coso-line {
+  width: 100%;
+  max-width: 420px;
+  color: #1f4f82;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+/* Nút chọn cả tháng / bỏ chọn */
+.month-select-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+.month-select-bar .btn-export {
+  margin-top: 0;
+  flex: 1;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  .month-select-bar {
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .month-select-bar .btn-export {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0;
+  }
+}
+
+#calendar {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+  padding: 16px 18px 20px;
+  border: 1px solid var(--border);
+}
+
+#calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+#calendar-header button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #3d76c7;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#calendar-header button:hover {
+  background: var(--primary-dark);
+}
+#calendar-header span {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+/* Bảng lịch gọn đẹp */
+table.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+table.calendar-table th {
+  background: #eff6ff;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 4px;
+  border: 1px solid #dbeafe;
+}
+table.calendar-table td {
+  border: 1px solid var(--border);
+  height: 48px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.15s;
+  position: relative;
+  padding: 0;
+}
+table.calendar-table td:hover:not(.inactive) {
+  background: #dbeafe;
+}
+table.calendar-table td.inactive {
+  background: #f8fafc;
+  color: #cbd5e1;
+  cursor: default;
+}
+table.calendar-table td.active {
+  background: var(--primary) !important;
+  color: white !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--primary-dark);
+}
+.calendar-page table.calendar-table td.active {
+  background: var(--theme-card) !important;
+  color: var(--text) !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 4px #2563eb;
+}
+.calendar-page table.calendar-table td.active .day-num {
+  width: auto;
+  height: auto;
+  line-height: 1;
+  border: 0;
+  color: var(--text);
+}
+
+/* Phần chi tiết / bảng phía dưới */
+#details {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px 24px 28px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
+}
+#details h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 1.15rem;
+}
+#selectedDaysLabel {
+  margin-bottom: 10px;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 14px;
+}
+#totalCount {
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-bottom: 12px;
+}
+
+/* Bảng vi phạm */
+.violation-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 12.5px;
+  background: white;
+  border-radius: 12px;
+  overflow: clip;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.violation-table thead {
+  background: var(--primary);
+  color: white;
+}
+/* Header dính phía trên khi cuộn (cả bảng chi tiết + bảng gộp) */
+.violation-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--primary);
+  box-shadow: inset 0 -2px 0 rgba(255,255,255,0.25), 0 2px 6px rgba(0,0,0,0.12);
+}
+#mergeTable thead th {
+  background: #d97706;
+}
+.calendar-page #details .violation-table thead th {
+  background: #22419e;
+}
+.calendar-page #details .table-scroll,
+.calendar-page #details .violation-table {
+  border-radius: 0 !important;
+}
+.calendar-page #details .violation-table thead th:first-child,
+.calendar-page #details .violation-table thead th:last-child {
+  border-radius: 0 !important;
+}
+.calendar-page #details h3 svg {
+  color: #22419e !important;
+}
+.calendar-page .btn-export:not(.gray):not(.orange) {
+  background: #358451;
+  border-color: rgba(31, 82, 50, 0.2);
+  box-shadow: 0 8px 18px rgba(53, 132, 81, 0.16);
+}
+.calendar-page .btn-export:not(.gray):not(.orange):hover {
+  background: #2b7044;
+}
+.calendar-page .btn-export.orange {
+  background: #c46b0b;
+  border-color: rgba(120, 53, 15, 0.2);
+  box-shadow: 0 8px 18px rgba(196, 107, 11, 0.18);
+}
+.calendar-page .btn-export.orange:hover {
+  background: #a95b09;
+}
+.calendar-page #exportExcelBtn > svg,
+.calendar-page #exportExcelBtn2 > svg,
+.calendar-page #mergeBtn > svg {
+  display: none;
+}
+.violation-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.violation-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+.violation-table th,
+.violation-table td {
+  padding: 8px 5px;
+  box-sizing: border-box;
+  text-align: center;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.violation-table th {
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Độ rộng cột — cân đối vừa khung, không tràn sang phải */
+.violation-table th:nth-child(1),
+.violation-table td:nth-child(1) { width: 38px; }   /* STT */
+.violation-table th:nth-child(2),
+.violation-table td:nth-child(2) { width: 86px; }   /* Mã SV */
+.violation-table th:nth-child(3),
+.violation-table td:nth-child(3) { width: 106px; }  /* Tên */
+.violation-table th:nth-child(4),
+.violation-table td:nth-child(4) { width: 108px; }  /* Lớp */
+.violation-table th:nth-child(5),
+.violation-table td:nth-child(5) { width: 44px; }   /* Khoá */
+.violation-table th:nth-child(6),
+.violation-table td:nth-child(6) { width: 90px; }   /* Khoa */
+
+/* Bảng chi tiết (có cột Ngày) */
+table#violationTable th:nth-child(7),  table#violationTable td:nth-child(7)  { width: 74px; } /* Ngày */
+table#violationTable th:nth-child(8),  table#violationTable td:nth-child(8)  { width: 48px; } /* Mang dép */
+table#violationTable th:nth-child(9),  table#violationTable td:nth-child(9)  { width: 46px; } /* Đi trễ */
+table#violationTable th:nth-child(10), table#violationTable td:nth-child(10) { width: 50px; } /* Hút thuốc */
+table#violationTable th:nth-child(11), table#violationTable td:nth-child(11) { width: 56px; } /* Sai đồng phục */
+table#violationTable th:nth-child(12), table#violationTable td:nth-child(12) { width: 56px; } /* Không thẻ SV */
+table#violationTable th:nth-child(13), table#violationTable td:nth-child(13) { width: 54px; } /* Vắng có phép */
+table#violationTable th:nth-child(14), table#violationTable td:nth-child(14) { width: 60px; } /* Vắng không phép */
+table#violationTable th:nth-child(15), table#violationTable td:nth-child(15) { width: 56px; } /* Vắng chào cờ */
+
+/* Bảng gộp (không có cột Ngày) */
+#mergeTable th:nth-child(7),  #mergeTable td:nth-child(7)  { width: 48px; } /* Mang dép */
+#mergeTable th:nth-child(8),  #mergeTable td:nth-child(8)  { width: 46px; } /* Đi trễ */
+#mergeTable th:nth-child(9),  #mergeTable td:nth-child(9)  { width: 50px; } /* Hút thuốc */
+#mergeTable th:nth-child(10), #mergeTable td:nth-child(10) { width: 56px; } /* Sai đồng phục */
+#mergeTable th:nth-child(11), #mergeTable td:nth-child(11) { width: 56px; } /* Không thẻ SV */
+#mergeTable th:nth-child(12), #mergeTable td:nth-child(12) { width: 54px; } /* Vắng có phép */
+#mergeTable th:nth-child(13), #mergeTable td:nth-child(13) { width: 60px; } /* Vắng không phép */
+#mergeTable th:nth-child(14), #mergeTable td:nth-child(14) { width: 56px; } /* Vắng chào cờ */
+
+/* 3 cột cuối */
+.violation-table th:nth-last-child(3),
+.violation-table td:nth-last-child(3) { width: 40px; }  /* Khác */
+.violation-table th:nth-last-child(2),
+.violation-table td:nth-last-child(2) { width: 108px; } /* Chi tiết khác */
+.violation-table th:last-child,
+.violation-table td:last-child { width: 50px; }         /* Tổng */
+.violation-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+.violation-table tbody tr:hover {
+  background: #eff6ff;
+}
+.violation-table td:last-child {
+  font-weight: 700;
+  color: #dc2626;
+}
+
+/* Cột "Chi tiết khác": tên lỗi gõ tay */
+.violation-table td.khac-cell {
+  white-space: normal;
+}
+.khac-names {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #b45309;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Bảng gộp */
+#mergeTable thead {
+  background: #d97706;
+  color: white;
+}
+#mergeTable tbody tr:nth-child(even) {
+  background: #fffbeb;
+}
+#mergeTable tbody tr:hover {
+  background: #fef3c7;
+}
+
+/* ===== DANH SÁCH / FILTER ===== */
+.filter-box {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.filter-box .left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filter-btn:hover {
+  background: var(--primary-dark);
+}
+.filter-btn.gray {
+  background: #64748b;
+}
+.filter-btn.gray:hover {
+  background: #475569;
+}
+#filterDate {
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  min-width: 180px;
+}
+
+/* Pagination */
+#pagination,
+#paginationTop {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#pagination,
+#paginationTop {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#pagination button,
+#paginationTop button {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #111827;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+#pagination button:hover,
+#paginationTop button:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Trang đang chọn */
+#pagination button[style*="background"],
+#paginationTop button[style*="background"] {
+  background: #1f58d2 !important;
+  border-color: rgba(31, 88, 210, 0.2) !important;
+  color: white !important;
+  box-shadow: 0 8px 18px rgba(31, 88, 210, 0.22);
+}
+
+/* Credit */
+.credit {
+  position: fixed;
+  bottom: 10px;
+  right: 15px;
+  left:auto;
+  font-size: 7px;
+  color: #94a3b8;
+  opacity: 0.7;
+  z-index: 999;
+  user-select: none;
+}
+.credit:hover {
+  opacity: 1;
+}
+.mobile-credit {
+  display: none;
+}
+
+/* Responsive */
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  #sidebar {
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #sidebar .title {
+    color: #e0e7ff;
+    background: rgba(10, 15, 35, 0.74);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  #app {
+    flex-direction: column !important;
+    display: flex !important;
+  }
+
+  #sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px !important;
+    align-content: start;
+  }
+
+  #sidebar .title {
+    grid-column: 1 / -1;
+    font-size: 15px;
+    padding: 8px 0;
+    margin-bottom: 4px;
+    /* Ghim tiêu đề trên đỉnh khi quẹt xuống (giữ nguyên giao diện cũ) */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 30;
+    margin: 0;
+    padding: 12px;
+    background: rgba(10, 15, 35, 0.74);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #e0e7ff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  #sidebar {
+    padding-top: 52px !important; /* chừa chỗ cho tiêu đề ghim bên trên */
+  }
+
+  #sidebar .btn-base {
+    width: 100% !important;
+    margin-top: 0 !important;
+    padding: 12px 10px !important;
+    font-size: 15px !important;
+    min-height: 60px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Mobile: nhẹ bokeh nhưng vẫn giữ chuyển động */
+  #sidebar::after {
+    inset: -12% !important;
+    filter: blur(20px) saturate(1.1) !important;
+    opacity: 0.32 !important;
+    animation: sbFloat 18s ease-in-out infinite alternate !important;
+  }
+  #sidebar::before {
+    background: linear-gradient(180deg,
+      rgba(9, 13, 31, 0.42) 0%,
+      rgba(9, 13, 31, 0.12) 58%,
+      rgba(228, 243, 255, 0.24) 100%) !important;
+  }
+
+  #app > .flex-1 {
+    width: 100% !important;
+    padding: 12px !important;
+    min-width: 0 !important;
+  }
+
+  #globalSearch {
+    font-size: 16px !important;
+    padding: 12px !important;
+  }
+
+  #content.grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  #content button {
+    width: 100% !important;
+    min-height: 52px !important;
+    padding: 14px 12px !important;
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  #calendar {
+    max-width: 100%;
+  }
+
+  table.calendar-table td {
+    height: 44px;
+    font-size: 15px;
+  }
+
+  #calendar-header button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .filter-box,
+  .filter-box .left {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+  }
+
+  .filter-btn,
+  .btn-trash,
+  .btn-confirm-delete,
+  .btn-cancel-select {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  #filterDate {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+/* Bọc bảng — vuốt ngang trên mobile */
+.table-scroll {
+  width: 100%;
+  overflow: auto;
+  max-height: 78vh;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Màn hình đủ rộng: bảng vừa khung -> bỏ khung cuộn để header dính theo trang */
+@media (min-width: 1200px) {
+  .table-scroll {
+    overflow: visible;
+    max-height: none;
+  }
+}
+
+.table-scroll table {
+  min-width: 980px; /* đủ chỗ cho mọi cột, không bị cắt */
+  width: 100%;
+}
+
+/* Hàng tiêu đề của bảng đơn giản (index): xanh đậm, khác các dòng vi phạm */
+.table-scroll > table:not(.violation-table):not(.data-table) thead th {
+  background: var(--theme-table-head);
+  color: var(--primary-ink);
+}
+
+@media (max-width: 768px) {
+  .table-scroll table {
+    font-size: 13px;
+  }
+  .table-scroll th,
+  .table-scroll td {
+    padding: 8px 10px;
+    white-space: nowrap; /* tránh chữ xuống dòng làm hẹp cột */
+  }
+  /* Bảng đơn giản (index) không cần min-width quá lớn như bảng vi phạm rộng */
+  .table-scroll > table:not(.violation-table):not(.data-table) {
+    min-width: 720px;
+  }
+  .table-scroll > table:not(.violation-table):not(.data-table) td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .table-scroll > table:not(.violation-table):not(.data-table) thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--theme-table-head);
+  }
+}
+/* ===== LỊCH – MOBILE ===== */
+@media (max-width: 768px) {
+
+  /* Không cần bảng quá rộng nữa */
+  table#violationTable,
+  #mergeTable {
+    min-width: 900px !important;
+    width: 100% !important;
+  }
+
+  table#violationTable th,
+  table#violationTable td,
+  #mergeTable th,
+  #mergeTable td {
+    white-space: normal;
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+  /* Trang lịch */
+  body {
+    padding: 10px !important;
+  }
+
+  .main-layout {
+    padding: 8px 0 24px !important;
+    gap: 16px !important;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  /* Lịch full ngang, ô to hơn */
+  #calendar {
+    max-width: 100% !important;
+    padding: 12px !important;
+    border-radius: 12px;
+  }
+
+  #calendar-header span {
+    font-size: 1.1rem;
+  }
+
+  #calendar-header button {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 16px;
+  }
+
+  table.calendar-table th {
+    font-size: 12px;
+    padding: 6px 2px;
+  }
+
+  table.calendar-table td {
+    height: 46px !important;
+    font-size: 15px !important;
+  }
+
+  /* Khối chi tiết */
+  #details {
+    padding: 14px 12px 20px !important;
+    border-radius: 12px;
+  }
+
+  #details h3 {
+    font-size: 1rem;
+  }
+
+  #selectedDaysLabel {
+    font-size: 13px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  /* Bảng chi tiết + gộp: vuốt ngang */
+  #details .violation-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12px;
+  }
+
+  /* Ép table bên trong đủ rộng để không cắt cột */
+  table#violationTable,
+  #mergeTable {
+    min-width: 900px;
+    width: 100%;
+  }
+
+  table#violationTable th,
+  table#violationTable td,
+  #mergeTable th,
+  #mergeTable td {
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+
+  /* Nút Xuất / Gộp */
+  .export-wrapper {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .btn-export {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 768px) {
+  table#violationTable,
+  #mergeTable {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  /* Bo góc 4 góc của hàng header */
+  table#violationTable thead th:first-child,
+  #mergeTable thead th:first-child {
+    border-top-left-radius: 10px;
+  }
+  table#violationTable thead th:last-child,
+  #mergeTable thead th:last-child {
+    border-top-right-radius: 10px;
+  }
+}
+@media (max-width: 768px) {
+  .main-layout {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100%;
+  }
+
+  .calendar-top {
+    width: 100%;
+  }
+
+  #calendar,
+  #details {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 12px !important;
+  }
+
+  #details {
+    padding: 14px 12px 20px !important;
+  }
+}
+@media (max-width: 768px) {
+  .main-layout {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #calendar,
+  #details {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    border-radius: 12px !important;
+  }
+
+  table#violationTable,
+  #mergeTable {
+    border-radius: 10px !important;
+    overflow: clip !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    min-width: 900px !important;
+    width: 100% !important;
+  }
+
+  table#violationTable thead th:first-child,
+  #mergeTable thead th:first-child {
+    border-top-left-radius: 10px;
+  }
+  table#violationTable thead th:last-child,
+  #mergeTable thead th:last-child {
+    border-top-right-radius: 10px;
+  }
+}
+@media (max-width: 768px) {
+  /* Bảng lịch: vuốt ngang như index */
+  #details .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+
+  #details .table-scroll table {
+    min-width: 720px;   /* đủ cột, quẹt để thấy Tổng */
+    width: max-content;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  #details .table-scroll th,
+  #details .table-scroll td {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+
+  /* Không ép display:block lên table (làm gãy layout) */
+  #details .violation-table {
+    display: table;
+    overflow: visible;
+  }
+     #status {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px !important;
+    line-height: 1.35;
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+
+    white-space: nowrap;           /* 1 dòng */
+    overflow-x: auto;              /* dài thì vuốt ngang */
+    -webkit-overflow-scrolling: touch;
+  }
+    #status {
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+}
+
+/* =========================================================
+   NỀN SIDEBAR "HUYỀN ẢO" (giống trang đăng nhập)
+   ========================================================= */
+#sidebar {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 20% 15%, #6c7bff 0, transparent 45%),
+    radial-gradient(circle at 85% 40%, #27c1d8 0, transparent 42%),
+    radial-gradient(circle at 30% 90%, #8b5cf6 0, transparent 50%),
+    #14214d;
+  background-size: 160% 160%, 160% 160%, 160% 160%, auto;
+  animation: sbBgMove 20s ease-in-out infinite alternate;
+}
+
+/* Lớp che mờ nhẹ để chữ vẫn dễ đọc nhưng vẫn thấy rõ màu nền */
+#sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(9, 13, 31, 0.35) 0%,
+    rgba(9, 13, 31, 0.12) 52%,
+    rgba(228, 243, 255, 0.20) 100%);
+}
+
+#sidebar::after {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(244, 63, 94, 0.78) 0%, rgba(244, 63, 94, 0.28) 12%, transparent 28%),
+    radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.78) 0%, rgba(56, 189, 248, 0.26) 11%, transparent 27%),
+    radial-gradient(circle at 84% 58%, rgba(168, 85, 247, 0.82) 0%, rgba(168, 85, 247, 0.30) 13%, transparent 30%),
+    radial-gradient(circle at 30% 74%, rgba(250, 204, 21, 0.66) 0%, rgba(250, 204, 21, 0.22) 10%, transparent 25%),
+    radial-gradient(circle at 60% 92%, rgba(52, 211, 153, 0.62) 0%, rgba(52, 211, 153, 0.20) 11%, transparent 26%),
+    radial-gradient(circle at 46% 44%, rgba(99, 102, 241, 0.64) 0%, rgba(99, 102, 241, 0.22) 14%, transparent 32%);
+  filter: blur(38px) saturate(1.28);
+  opacity: 0.45;
+  animation: sbFloat 18s ease-in-out infinite alternate,
+             sbHue 22s ease-in-out infinite alternate;
+}
+
+#sidebar > * {
+  position: relative;
+  z-index: 2;
+}
+
+#sidebar .title {
+  letter-spacing: 1px;
+  text-shadow: 0 2px 18px rgba(147, 197, 253, 0.5);
+}
+
+@keyframes sbBgMove {
+  from { background-position: 0% 0%, 100% 0%, 0% 100%, 0 0; }
+  to   { background-position: 100% 28%, 0% 72%, 100% 100%, 0 0; }
+}
+
+@keyframes sbFloat {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(46px, -44px, 0) scale(1.18); }
+}
+
+@keyframes sbHue {
+  from { filter: blur(36px) saturate(1.18) hue-rotate(-10deg); }
+  to   { filter: blur(42px) saturate(1.42) hue-rotate(20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar,
+  #sidebar::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   BO TRÒNG MỀM MẠI TOÀN BỘ GIAO DIỆN
+   ========================================================= */
+:root {
+  --soft-radius: 18px;
+  --soft-radius-lg: 24px;
+}
+
+#sidebar {
+  border-radius: 0 !important;
+}
+
+.btn-base,
+.btn-export,
+.filter-btn,
+.btn-add-dd,
+.btn-delete,
+.btn-trash,
+.btn-confirm-delete,
+.btn-cancel-select,
+.google-btn,
+.ai-btn,
+#content button,
+#globalSearch,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: var(--soft-radius) !important;
+}
+
+#calendar,
+#details,
+.filter-box,
+.table-scroll,
+.violation-table {
+  border-radius: var(--soft-radius-lg);
+}
+
+#calendar-header button {
+  border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+  #sidebar {
+    border-radius: 0 !important;
+  }
+  #sidebar .title {
+    border-radius: 0 !important;
+  }
+  #sidebar .btn-base {
+    border-radius: 18px !important;
+  }
+}
+
+/* ===== TÌM KIẾM + THANH CUỘN + NÚT CÚP MOBILE ===== */
+#globalSearch {
+  border-radius: 999px !important;
+  padding: 12px 18px !important;
+  border: 1.5px solid #cbd5e1;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+#globalSearch:focus {
+  outline: none !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18) !important;
+}
+#globalResult {
+  top: calc(100% + 8px);
+  padding: 6px;
+  border-radius: var(--soft-radius-lg) !important;
+  overflow-y: auto;
+  max-height: min(60vh, 420px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+#globalResult > div,
+#globalResult > button {
+  border-radius: 16px;
+}
+#globalResult::-webkit-scrollbar {
+  width: 8px;
+}
+#globalResult::-webkit-scrollbar-track {
+  background: transparent;
+}
+#globalResult::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+}
+html[data-theme="dark"] #globalResult {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Thanh cuộn ngang của bảng: thumb bo tròn, track trong suốt */
+.table-scroll {
+  border-radius: var(--soft-radius-lg);
+  overscroll-behavior-x: contain;
+}
+.table-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+.table-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.75);
+  background-clip: padding-box;
+}
+html[data-theme="dark"] .table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  background-clip: padding-box;
+}
+
+/* Trên điện thoại: ẩn thanh cuộn mặc định (vuốt ngang vẫn hoạt động) */
+@media (max-width: 767.98px) {
+  .table-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .table-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  #globalResult {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  #globalResult::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Luôn giữ nút Danh sách cho mọi người dùng (kể cả bản HTML cũ) */
+#sidebar a[href="danhsach.html"] {
+  display: inline-flex !important;
+}
+/* Người dùng thường không thấy nút Lịch vi phạm / Thành tích (chỉ admin & quản lí) */
+body.no-manager #sidebar a[href="calendar.html"],
+body.no-manager #cupBtn,
+body.no-manager #rankBtnSidebar {
+  display: none !important;
+}
+
+/* Thành tích: mobile xếp chung sidebar, desktop giữ nút cúp nổi */
+#rankBtnSidebar {
+  display: none;
+  --lg-rgb: 245, 158, 11;
+}
+@media (max-width: 767.98px) {
+  #rankBtnSidebar {
+    display: none;
+  }
+  body.is-admin #rankBtnSidebar {
+    display: inline-flex;
+  }
+  /* Admin đã có nút Thành tích trong sidebar -> ẩn cúp trong menu ☰ */
+  body.is-admin.mobile-nav-open #cupBtn {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  body.no-manager #cupBtn {
+    left: 86px;
+  }
+}
+@media (max-width: 767.98px) {
+  body.no-manager.mobile-nav-open #cupBtn {
+    top: 94px;
+  }
+}
+
+/* =========================================================
+   LỊCH: chấm số bản ghi đã tải trên từng ngày
+   ========================================================= */
+#calendar-body td {
+  position: relative;
+}
+#calendar-body .day-num {
+  display: inline-block;
+  line-height: 1;
+}
+#calendar-body .day-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--ui-primary, #2563eb);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+}
+
+/* Bộ lọc nhanh trên danh sách */
+.quick-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick-range .filter-btn.active {
+  background: var(--ui-primary, #2563eb) !important;
+  color: #fff !important;
+  border-color: var(--ui-primary, #2563eb) !important;
+}
+.filter-select {
+  min-height: 34px;
+  max-width: 170px;
+  padding: 6px 10px;
+  border: 1px solid var(--theme-border, #e2e8f0);
+  border-radius: 10px;
+  background: var(--theme-input, #f8fafc);
+  color: var(--theme-text, #0f172a);
+  font-size: 13px;
+}
+
+/* Thanh thông tin số bản ghi / số dòng mỗi trang */
+.table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--theme-border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--theme-card, #fff);
+  color: var(--theme-muted, #64748b);
+  font-size: 13px;
+}
+.table-tools select {
+  min-height: 32px;
+  margin-left: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--theme-border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--theme-input, #f8fafc);
+  color: var(--theme-text, #0f172a);
+  font-size: 13px;
+}
+
+/* =========================================================
+   BẢNG: cố định 2 cột đầu trên máy tính, dạng thẻ trên điện thoại
+   ========================================================= */
+@media (min-width: 768px) {
+  /* Header vẫn giữ nền xanh như các cột khác, chỉ thêm sticky */
+  .data-table th:nth-child(2),
+  .data-table th:nth-child(3) {
+    position: sticky;
+    z-index: 5;
+    background: #22419e;
+    color: #fff;
+    box-shadow: 1px 0 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* Thân bảng: nền thẻ để không lộ dữ liệu phía sau khi cuộn */
+  .data-table td:nth-child(2),
+  .data-table td:nth-child(3) {
+    position: sticky;
+    z-index: 4;
+    background: var(--theme-card, #fff);
+    box-shadow: 1px 0 0 var(--theme-border, #e2e8f0);
+  }
+
+  .data-table th:nth-child(2),
+  .data-table td:nth-child(2) { left: 0; }
+  .data-table th:nth-child(3),
+  .data-table td:nth-child(3) { left: 92px; }
+
+  html[data-theme="dark"] .data-table th:nth-child(2),
+  html[data-theme="dark"] .data-table th:nth-child(3) {
+    background: #1c2a40;
+    color: #e5edf7;
+    box-shadow: 1px 0 0 #25324a;
+  }
+  html[data-theme="dark"] .data-table td:nth-child(2),
+  html[data-theme="dark"] .data-table td:nth-child(3) {
+    background: #111c2e;
+    box-shadow: 1px 0 0 #25324a;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .data-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 0 !important;
+  }
+  .violation-scroll {
+    overflow-x: auto !important;
+    overflow-y: auto;
+    max-height: none !important;
+    padding: 0 !important;
+  }
+
+  /* Ghi đè cả rule min-width:900px/980px cũ bằng selector có ID */
+  #listTable,
+  table#violationTable,
+  #mergeTable {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Bang 18 cot: vuot ngang, 3 cot dau dinh lai khi keo */
+  table#violationTable,
+  #mergeTable {
+    display: table !important;
+    width: 1170px !important;
+    min-width: 1170px !important;
+    overflow: visible !important;
+  }
+  .violation-table thead { display: table-header-group !important; }
+  .violation-table tbody { display: table-row-group !important; }
+  .violation-table tr {
+    display: table-row !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .violation-table th,
+  .violation-table td {
+    display: table-cell !important;
+  }
+  .violation-table td {
+    padding: 6px 5px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+  .violation-table thead th {
+    position: sticky !important;
+    top: 0;
+    z-index: 3;
+    white-space: normal !important;
+  }
+  .violation-table tbody td:nth-child(-n+3) {
+    position: sticky !important;
+    z-index: 2;
+    background: var(--theme-card);
+    box-shadow: 1px 0 0 var(--theme-border);
+  }
+  .violation-table thead th:nth-child(-n+3) {
+    position: sticky !important;
+    z-index: 5;
+    box-shadow: 1px 0 0 rgba(255,255,255,.35);
+  }
+  .violation-table thead th:nth-child(1),
+  .violation-table tbody td:nth-child(1) { left: 0; }
+  .violation-table thead th:nth-child(2),
+  .violation-table tbody td:nth-child(2) { left: 38px; }
+  .violation-table thead th:nth-child(3),
+  .violation-table tbody td:nth-child(3) { left: 124px; }
+
+  /* data-table: mobile cards per plan */
+  .data-table thead { display: none; }
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td { display: block; width: 100%; }
+  .data-table tr {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background: var(--theme-card);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius);
+  }
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+    padding: 6px 0;
+    border: 0;
+  }
+  .data-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--theme-muted);
+    text-align: left;
+  }
+  .data-table .cell-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .violation-table td.is-empty,
+  .violation-table td:empty,
+  .data-table td.is-empty,
+  .data-table td.col-select:empty,
+  .data-table td:empty { display: none !important; }
+}
+
+/* Mobile: bottom nav thay thế topbar trùng lặp */
+@media (max-width: 768px){
+  body.has-app-nav .topbar{ display:none; }
+}
+
+/* Menu Thao tác dùng chung */
+.u-menu{position:relative}
+.u-menu summary{list-style:none;cursor:pointer}
+.u-menu summary::-webkit-details-marker{display:none}
+.u-menu-list{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:220px;
+  display:flex;flex-direction:column;gap:8px;padding:10px;
+  background:var(--theme-card);border:1px solid var(--theme-border);
+  border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Chip số vi phạm: ô 0 hiện "–" nhưng vẫn giữ số 0 trong DOM cho Excel */
+.violation-table .u-chip.viol-zero-chip {
+  font-size: 0;
+  background: transparent;
+  color: var(--theme-muted);
+}
+.violation-table .u-chip.viol-zero-chip::after {
+  content: "–";
+  font-size: 12px;
+}
+
+.table-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  body.has-app-nav {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .index-violation-scroll {
+    overflow-x: scroll;
+    overflow-y: auto;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    -ms-overflow-style: auto;
+    border-radius: 0 !important;
+  }
+
+  .index-violation-scroll > table {
+    width: max-content;
+    min-width: 980px !important;
+    border-radius: 0 !important;
+  }
+
+  .index-violation-scroll > table > #violationTable {
+    display: table-row-group !important;
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  .index-violation-scroll::-webkit-scrollbar {
+    display: block !important;
+    height: 8px;
+  }
+
+  .index-violation-scroll::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.75);
+    border-radius: 999px;
+  }
+
+  .table-swipe-hint {
+    display: block;
+    margin: -4px 0 6px;
+    color: var(--theme-muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 767.98px) {
+  .data-scroll #listTable,
+  .data-scroll #listTable tbody,
+  .data-scroll #listTable tr,
+  .data-scroll #listTable td {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .data-scroll #listTable {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .data-scroll #listTable tr {
+    border: 0 !important;
+    border-bottom: 1px solid var(--theme-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .data-scroll #listTable tr:not(.selected-row) {
+    background: var(--theme-card, #fff) !important;
+  }
+
+  .data-scroll #listTable td {
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .data-scroll #listTable .cell-value {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+/* index.html trên mobile: bỏ nền/sidebar, giữ lại Gửi + Quay lại */
+@media (max-width: 767.98px) {
+  body.u-mobile-minimal-top #sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 30px 12px 8px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+    overflow: visible !important;
+  }
+
+  body.has-app-nav .credit {
+    position: fixed;
+    top: auto;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom) + 2px);
+    left: auto;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: transparent;
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1.4;
+    opacity: 0.5;
+    z-index: 999;
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  body.has-app-nav .mobile-credit {
+    display: block;
+  }
+
+  body.has-app-nav .credit:hover {
+    transform: translateY(-2px);
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.85;
+  }
+
+  body.u-mobile-minimal-top #sidebar::before,
+  body.u-mobile-minimal-top #sidebar::after,
+  body.u-mobile-minimal-top #sidebar .title,
+  body.u-mobile-minimal-top #sidebar a,
+  body.u-mobile-minimal-top #sidebar #rankBtnSidebar,
+  body.u-mobile-minimal-top #menuBtn,
+  body.u-mobile-minimal-top #doorBtn,
+  body.u-mobile-minimal-top #svBtn,
+  body.u-mobile-minimal-top #cupBtn {
+    display: none !important;
+  }
+
+  body.u-mobile-minimal-top #sidebar .btn-back,
+  body.u-mobile-minimal-top #sidebar .btn-send {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    border-radius: 12px !important;
+  }
+
+  body.u-mobile-minimal-top #sidebar .btn-back {
+    background: var(--btn-back) !important;
+  }
+  body.u-mobile-minimal-top #sidebar .btn-back:hover {
+    background: var(--btn-back-hover) !important;
+  }
+  body.u-mobile-minimal-top #sidebar .btn-send {
+    background: var(--btn-send) !important;
+  }
+  body.u-mobile-minimal-top #sidebar .btn-send:hover {
+    background: var(--btn-send-hover) !important;
+  }
+}
+
+.topbar .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--theme-card, #fff);
+  border: 1px solid var(--theme-border, #e5e7eb);
+  color: var(--theme-text, #111827);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.topbar .back:hover {
+  transform: translateY(-1px);
+  background: #eff6ff;
+}
+
+html[data-theme="dark"] .topbar .back:hover {
+  background: #16243a;
+}

@@ -1,0 +1,179 @@
+/* =========================================================
+   TOKENS.CSS — nguồn màu DUY NHẤT cho toàn bộ giao diện
+   Nạp file này TRƯỚC theme.css / login.css / style.css.
+   Không khai báo lại các biến màu ở file CSS khác.
+   ========================================================= */
+
+:root {
+  /* ---------- Màu thương hiệu ---------- */
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-dark: #1d4ed8;
+  --primary-light: #60a5fa;
+  --primary-ink: #ffffff;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --success-strong: #15803d;       /* chữ trắng đạt AA */
+  --success-strong-hover: #166534;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --warning: var(--warn);
+
+  /* Bảng xếp hạng: 1 vàng, 2 bạc, 3 đồng */
+  --rank-gold: #b45309;
+  --rank-gold-bg: #fffbeb;
+  --rank-gold-border: #fcd34d;
+  --rank-silver: #475569;
+  --rank-silver-bg: #f8fafc;
+  --rank-silver-border: #cbd5e1;
+  --rank-bronze: #9a4c22;
+  --rank-bronze-bg: #fff7ed;
+  --rank-bronze-border: #fdba74;
+
+  /* Nút sidebar: nền đậm để chữ trắng đạt WCAG AA (>= 4.5:1) */
+  --btn-home: #0e7490;
+  --btn-profile: #0f766e;
+  --btn-admin: #7c3aed;
+  --btn-back: var(--primary);
+  --btn-back-hover: var(--primary-dark);
+  --btn-send: #15803d;
+  --btn-send-hover: #166534;
+  --btn-yellow: #a31c1c;
+  --btn-yellow-hover: #7f1d1d;
+  --btn-calendar: #a9167a;
+  --btn-calendar-hover: #86198f;
+  --btn-stage: #0e7490;
+  --btn-stage-hover: #155e75;
+
+  /* ---------- Bề mặt / chữ (WCAG AA) ---------- */
+  --theme-bg: #f3f4f6;
+  --theme-card: #ffffff;
+  --theme-text: #111827;
+  --theme-muted: #475569;      /* 7.0:1 trên nền trắng */
+  --theme-border: #e5e7eb;
+  --theme-input: #ffffff;
+  --theme-table-head: #245ca6;
+
+  /* Alias tương thích code cũ */
+  --bg: var(--theme-bg);
+  --surface: var(--theme-card);
+  --surface-2: var(--theme-bg);
+  --text: var(--theme-text);
+  --muted: var(--theme-muted);
+  --border: var(--theme-border);
+  --card: var(--theme-card);
+
+  /* ---------- Bo góc / đổ bóng / focus ---------- */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .06);
+  --focus: 0 0 0 3px rgba(37, 99, 235, .35);
+
+  /* ---------- Đăng nhập ---------- */
+  --login-bg-1: #1e3a8a;
+  --login-bg-2: #312e81;
+  --login-bg-3: #0f172a;
+  --login-card: #ffffff;
+  --login-text: #0f172a;
+  --login-muted: #475569;
+  --login-border: #e2e8f0;
+  --login-input: #f8fafc;
+  --login-error-text: #991b1b;
+  --login-error-bg: #fef2f2;
+  --login-error-border: #fecaca;
+  --login-success-text: #166534;
+  --login-success-bg: #f0fdf4;
+  --login-success-border: #bbf7d0;
+  --login-copy-border: #cbd5e1;
+  --login-copy-bg: #f8fafc;
+  --login-copy-hover: #e2e8f0;
+  --login-credit: #f8fafc;
+
+  /* ---------- Điều hướng dưới (bottom nav) ---------- */
+  --ui-primary: var(--primary);
+  --ui-primary-dark: var(--primary-dark);
+  --ui-nav-bg: rgba(255, 255, 255, 0.94);
+  --ui-nav-border: var(--border);
+  --ui-nav-text: var(--muted);
+  --ui-nav-active: var(--primary);
+  --ui-nav-shadow: 0 -8px 30px rgba(15, 23, 42, 0.12);
+  --ui-radius: var(--radius);
+  --ui-shadow-card: var(--shadow);
+
+  /* ---------- Liquid glass (nút sidebar) ---------- */
+  --lg-rgb: 32, 85, 172;
+  --lg-alpha: .62;
+  --lg-alpha-2: .40;
+  --lg-alpha-3: .30;
+  --lg-border: rgba(255, 255, 255, .55);
+  --lg-border-hover: rgba(255, 255, 255, .82);
+  --lg-shadow: 0 10px 24px rgba(15, 23, 42, .16), 0 2px 7px rgba(15, 23, 42, .08);
+  --lg-shadow-hover: 0 14px 30px rgba(15, 23, 42, .20), 0 4px 10px rgba(15, 23, 42, .10);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary-soft: #12233d;
+  --danger-soft: #2a1418;
+  --success-soft: #10231a;
+  --warn-soft: #3a2a0d;
+
+  --rank-gold: #fcd34d;
+  --rank-gold-bg: #3a2a0d;
+  --rank-gold-border: #b45309;
+  --rank-silver: #e2e8f0;
+  --rank-silver-bg: #1e293b;
+  --rank-silver-border: #64748b;
+  --rank-bronze: #fdba74;
+  --rank-bronze-bg: #3a2114;
+  --rank-bronze-border: #9a4c22;
+
+  --theme-bg: #0b1220;
+  --theme-card: #111c2e;
+  --theme-text: #e5edf7;
+  --theme-muted: #b6c2d1;      /* 8.4:1 trên nền thẻ tối */
+  --theme-border: #25324a;
+  --theme-input: #0f1a2b;
+
+  --surface-2: #0f1a2b;
+  --primary-dark: #93c5fd;
+  --primary-light: #3b82f6;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .35);
+  --focus: 0 0 0 3px rgba(147, 197, 253, .55);
+
+  --login-bg-1: #0b1220;
+  --login-bg-2: #111c2e;
+  --login-bg-3: #020617;
+  --login-card: #111c2e;
+  --login-text: #e5edf7;
+  --login-muted: #b6c2d1;
+  --login-border: #25324a;
+  --login-input: #0f1a2b;
+  --login-error-text: #fecaca;
+  --login-error-bg: rgba(220, 38, 38, 0.18);
+  --login-error-border: rgba(248, 113, 113, 0.4);
+  --login-success-text: #bbf7d0;
+  --login-success-bg: rgba(22, 163, 74, 0.18);
+  --login-success-border: rgba(74, 222, 128, 0.4);
+  --login-copy-border: rgba(255, 255, 255, 0.35);
+  --login-copy-bg: rgba(255, 255, 255, 0.12);
+  --login-copy-hover: rgba(255, 255, 255, 0.2);
+  --login-credit: #cbd5e1;
+
+  --ui-nav-bg: rgba(15, 23, 42, 0.96);
+  --ui-nav-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+
+  --lg-rgb: 148, 163, 184;
+  --lg-alpha: .55;
+  --lg-alpha-2: .35;
+  --lg-alpha-3: .25;
+  --lg-border: rgba(203, 213, 225, .75);
+  --lg-border-hover: rgba(148, 163, 184, .85);
+  --lg-shadow: 0 8px 20px rgba(15, 23, 42, .10), 0 2px 6px rgba(15, 23, 42, .06);
+  --lg-shadow-hover: 0 12px 26px rgba(15, 23, 42, .14), 0 3px 8px rgba(15, 23, 42, .08);
+}

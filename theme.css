@@ -1,0 +1,653 @@
+/* Màu sắc đã được gộp về tokens.css (nạp trước file này). */
+:focus-visible{outline:none;box-shadow:var(--focus)}
+.u-card{background:var(--theme-card);border:1px solid var(--theme-border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.u-chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700}
+.u-chip.ok{background:var(--success-soft);color:var(--success)}
+.u-chip.warn{background:var(--warn-soft);color:var(--warn)}
+.u-chip.bad{background:var(--danger-soft);color:var(--danger)}
+
+/* =========================================================
+   THEME SÁNG / TỐI
+   Chỉ ghi đè khi <html data-theme="dark">.
+   ========================================================= */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+
+/* Màn hình chặn quyền — dùng token, không inline style */
+.auth-blocking {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15,23,42,.65);
+  backdrop-filter: blur(4px);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.auth-blocking-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  text-align: center;
+  background: var(--theme-card);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.auth-blocking-icon { font-size: 42px; margin-bottom: 10px; }
+.auth-blocking-title { margin: 0 0 10px; font-size: 19px; }
+.auth-blocking-text { margin: 0 0 18px; color: var(--theme-muted); font-size: 14px; line-height: 1.55; }
+.auth-blocking-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.auth-blocking-btn {
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  background: var(--theme-input);
+  color: var(--theme-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.auth-blocking-btn.is-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* Trên mobile, bottom nav đã thay thế topbar trùng lặp. */
+@media (max-width: 767.98px) {
+  body.has-app-nav .topbar {
+    display: none;
+  }
+}
+
+html[data-theme="dark"] .bg-gray-100,
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: #0b1220;
+}
+
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-slate-50 {
+  background-color: #0f1a2b;
+}
+
+html[data-theme="dark"] .bg-gray-200,
+html[data-theme="dark"] .bg-slate-200 {
+  background-color: #1c2a40;
+}
+
+html[data-theme="dark"] .bg-white {
+  background-color: #111c2e;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] .bg-blue-50 {
+  background-color: #12233d;
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .bg-blue-100 {
+  background-color: #16243a;
+}
+
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-gray-700,
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-gray-900 {
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500 {
+  color: #9fb0c6;
+}
+
+html[data-theme="dark"] .text-blue-700 {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-t,
+html[data-theme="dark"] .border-b,
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-slate-200 {
+  border-color: #25324a;
+}
+
+/* ---------- Form ---------- */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #0f1a2b;
+  color: #e5edf7;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme="dark"] option {
+  background: #0f1a2b;
+  color: #e5edf7;
+}
+
+/* ---------- Bảng ---------- */
+html[data-theme="dark"] table {
+  background-color: #111c2e;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] thead,
+html[data-theme="dark"] thead th {
+  background: #1c2a40;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-color: #25324a;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) {
+  background-color: #0f1a2b;
+}
+
+html[data-theme="dark"] tbody tr:hover {
+  background-color: #16243a;
+}
+
+html[data-theme="dark"] tbody tr.selected-row {
+  background-color: #3b1d24;
+}
+
+/* ---------- Thẻ / khối ---------- */
+html[data-theme="dark"] #calendar,
+html[data-theme="dark"] #details,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dd-section,
+html[data-theme="dark"] .legend,
+html[data-theme="dark"] .sum-chip,
+html[data-theme="dark"] .pick-btn,
+html[data-theme="dark"] .sv-card,
+html[data-theme="dark"] .login-container,
+html[data-theme="dark"] .profile-card {
+  background-color: #111c2e;
+  border-color: #25324a;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] .pick-btn:hover {
+  background-color: #16243a;
+  border-color: #2d405f;
+}
+
+html[data-theme="dark"] .sv-ten,
+html[data-theme="dark"] .pick-btn .pick-main {
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] .sv-ma,
+html[data-theme="dark"] .pick-btn .sub,
+html[data-theme="dark"] .dd-table .tiny {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .sv-card.status-kp {
+  background: #2a1418;
+  border-color: #7f1d1d;
+}
+html[data-theme="dark"] .sv-card.status-cp {
+  background: #2a230f;
+  border-color: #854d0e;
+}
+html[data-theme="dark"] .sv-card.status-kv {
+  background: #10231a;
+  border-color: #166534;
+}
+
+html[data-theme="dark"] .dd-table thead {
+  background: #1c2a40;
+}
+
+html[data-theme="dark"] .dd-table th {
+  color: #cbd5e1;
+}
+
+/* ---------- Bảng lịch ---------- */
+html[data-theme="dark"] table.calendar-table th {
+  background: #16243a;
+  color: #93c5fd;
+  border-color: #25324a;
+}
+
+html[data-theme="dark"] table.calendar-table td {
+  border-color: #25324a;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] table.calendar-table td:hover:not(.inactive) {
+  background: #1d2f49;
+}
+
+html[data-theme="dark"] table.calendar-table td.inactive {
+  background: #0f1a2b;
+  color: #3f5471;
+}
+
+html[data-theme="dark"] .coso-line {
+  background: none;
+  color: #93c5fd;
+}
+
+/* ---------- Tiêu đề / phụ ---------- */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .title {
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] #selectedDaysLabel {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] #totalCount {
+  color: #93c5fd;
+}
+
+/* ---------- Modal xếp hạng ---------- */
+html[data-theme="dark"] #rankingModal > div.relative {
+  background: #111c2e;
+  color: #e5edf7;
+}
+
+html[data-theme="dark"] #rankingModal .bg-gray-50 {
+  background: #0f1a2b;
+  border-color: #25324a;
+}
+
+html[data-theme="dark"] #rankingModal .border-b {
+  border-color: #25324a;
+}
+
+html[data-theme="dark"] .rank-tab {
+  background: #0f1a2b;
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .rank-tab.active {
+  background: #312e81;
+  border-color: #312e81;
+  color: #fff;
+}
+
+/* ---------- Toast / credit ---------- */
+html[data-theme="dark"] .auth-shell .credit {
+  color: #94a3b8;
+}
+
+/* ---------- Scrollbar ---------- */
+html[data-theme="dark"] * {
+  scrollbar-color: #334155 #0b1220;
+}
+
+/* =========================================================
+   LIQUID GLASS – chỉ áp dụng cho nút trên sidebar nền thiên hà
+   (biến --lg-* nằm trong tokens.css)
+   ========================================================= */
+
+/* Khung kính chung — hiệu ứng .btn-glass áp dụng cho mọi nút kính cũ */
+.btn-glass,
+#sidebar .btn-base,
+#doorBtn,
+#svBtn,
+#cupBtn,
+#menuBtn {
+  background: rgba(255, 255, 255, .16) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+  backdrop-filter: blur(14px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, .38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    0 6px 16px rgba(0, 0, 0, .18) !important;
+  border-radius: 16px !important;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  transition:
+    transform .18s ease,
+    box-shadow .28s ease,
+    border-color .28s ease,
+    filter .28s ease,
+    opacity .2s ease !important;
+}
+
+/* Các nút tròn vẫn giữ dạng tròn, chỉ đổi chất kính */
+#doorBtn,
+#svBtn,
+#cupBtn,
+#menuBtn {
+  border-radius: 9999px !important;
+}
+
+/* Hover / nhấn: sáng nhẹ nhưng vẫn giữ bộ kính */
+.btn-glass:hover:not(:disabled),
+#sidebar .btn-base:hover:not(:disabled),
+#doorBtn:hover,
+#svBtn:hover,
+#cupBtn:hover,
+#menuBtn:hover {
+  border-color: rgba(255, 255, 255, .65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .62),
+    0 8px 20px rgba(0, 0, 0, .24) !important;
+  filter: brightness(1.06) saturate(1.08) !important;
+}
+
+.btn-glass:active:not(:disabled),
+#sidebar .btn-base:active:not(:disabled),
+#doorBtn:active,
+#svBtn:active,
+#cupBtn:active,
+#menuBtn:active {
+  box-shadow:
+    inset 0 2px 6px rgba(15, 23, 42, .18),
+    0 4px 12px rgba(0, 0, 0, .22) !important;
+  filter: brightness(.97) !important;
+}
+
+/* Nút bị khóa: mờ nhưng vẫn giữ chất kính */
+#sidebar .btn-base:disabled {
+  opacity: .55 !important;
+  filter: grayscale(.2) brightness(.98) !important;
+}
+
+/* Tất cả nút sidebar dùng cùng một sắc kính trung tính trong suốt */
+#sidebar .btn-base {
+  --lg-rgb: 148, 163, 184;
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.45);
+}
+
+/* Nút sáng: kính trắng/xám, chữ tối */
+html body .top-link,
+html body .back,
+html body .btn-sm {
+  --lg-rgb: 255, 255, 255;
+  --lg-alpha: .55;
+  --lg-alpha-2: .35;
+  --lg-alpha-3: .25;
+  --lg-border: rgba(203, 213, 225, .75);
+  --lg-border-hover: rgba(148, 163, 184, .85);
+  --lg-shadow: 0 8px 20px rgba(15, 23, 42, .10), 0 2px 6px rgba(15, 23, 42, .06);
+  --lg-shadow-hover: 0 12px 26px rgba(15, 23, 42, .14), 0 3px 8px rgba(15, 23, 42, .08);
+}
+html body .google-btn {
+  --lg-rgb: 255, 255, 255;
+  --lg-alpha: .60;
+  --lg-alpha-2: .40;
+  --lg-alpha-3: .28;
+  --lg-border: rgba(203, 213, 225, .75);
+  --lg-border-hover: rgba(148, 163, 184, .85);
+}
+html body .row button.ghost {
+  --lg-rgb: 255, 255, 255;
+  --lg-alpha: .18;
+  --lg-alpha-2: .10;
+  --lg-alpha-3: .06;
+  --lg-border: rgba(148, 163, 184, .45);
+  --lg-border-hover: rgba(148, 163, 184, .75);
+}
+
+/* Phân trang: kính sáng, trang đang chọn giữ màu xanh */
+html body #pagination button,
+html body #paginationTop button {
+  --lg-rgb: 255, 255, 255;
+  --lg-alpha: .55;
+  --lg-alpha-2: .35;
+  --lg-alpha-3: .25;
+  --lg-border: rgba(203, 213, 225, .70);
+  --lg-border-hover: rgba(148, 163, 184, .80);
+  --lg-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+  --lg-shadow-hover: 0 10px 22px rgba(15, 23, 42, .12);
+}
+html body #pagination button[style*="background"],
+html body #paginationTop button[style*="background"] {
+  --lg-rgb: 31, 88, 210;
+  --lg-alpha: .72;
+  --lg-alpha-2: .50;
+  --lg-alpha-3: .40;
+  --lg-border: rgba(255, 255, 255, .65);
+}
+
+/* Nút đổi sáng/tối ở trang đăng nhập */
+html body .theme-toggle {
+  --lg-rgb: 255, 255, 255;
+  --lg-alpha: .18;
+  --lg-alpha-2: .10;
+  --lg-alpha-3: .06;
+  --lg-border: rgba(255, 255, 255, .30);
+  --lg-border-hover: rgba(255, 255, 255, .55);
+  --lg-shadow: 0 8px 20px rgba(2, 6, 23, .25);
+  --lg-shadow-hover: 0 12px 26px rgba(2, 6, 23, .35);
+}
+
+/* Nút tròn nổi: giữ màu gốc, thêm kính */
+html body .icon-btn,
+html body .cup-btn,
+html body #menuBtn {
+  --lg-alpha: .38;
+  --lg-alpha-2: .22;
+  --lg-alpha-3: .12;
+  --lg-border: rgba(255, 255, 255, .55);
+  --lg-border-hover: rgba(255, 255, 255, .85);
+  --lg-shadow: 0 10px 24px rgba(2, 6, 23, .30), 0 2px 7px rgba(2, 6, 23, .18);
+  --lg-shadow-hover: 0 14px 30px rgba(2, 6, 23, .38), 0 4px 10px rgba(2, 6, 23, .22);
+}
+html body #doorBtn,
+html body #svBtn { --lg-rgb: 148, 163, 184; }
+html body #cupBtn,
+html body .cup-btn { --lg-rgb: 217, 119, 6; }
+html body #menuBtn { --lg-rgb: 71, 85, 105; }
+html body .cup-btn svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+
+/* Nút xuất / xóa / tải / cập nhật cây */
+html body #btnExport,
+html body #btnExportSang,
+html body #btnExportChieu { --lg-rgb: 5, 150, 105; }
+html body #btnDeleteMonth { --lg-rgb: 220, 38, 38; }
+html body #btnLoadAll { --lg-rgb: 71, 85, 105; }
+html body #btnRebuildTree { --lg-rgb: 124, 58, 237; }
+
+/* Nút có màu inline ở các trang tiện ích */
+html body button[style*="#dc2626"] { --lg-rgb: 220, 38, 38; }
+html body button[style*="#2563eb"] { --lg-rgb: 37, 99, 235; }
+
+/* Nút xóa nhiều đang bật: giữ vòng đỏ */
+html body .btn-trash.active {
+  --lg-rgb: 185, 28, 28;
+  --lg-alpha: .72;
+  --lg-alpha-2: .52;
+  --lg-alpha-3: .42;
+  --lg-shadow: 0 0 0 3px rgba(239, 68, 68, .35), 0 10px 24px rgba(15, 23, 42, .16);
+  --lg-shadow-hover: 0 0 0 3px rgba(239, 68, 68, .45), 0 14px 30px rgba(15, 23, 42, .20);
+}
+
+/* ---------- Dark mode: viền kính dịu lại, chữ nút sáng đủ đọc ---------- */
+html[data-theme="dark"] .top-link,
+html[data-theme="dark"] .back,
+html[data-theme="dark"] .btn-sm {
+  --lg-rgb: 30, 41, 59;
+  --lg-alpha: .62;
+  --lg-alpha-2: .42;
+  --lg-alpha-3: .32;
+}
+html[data-theme="dark"] .row button.ghost {
+  --lg-rgb: 148, 163, 184;
+  --lg-alpha: .18;
+  --lg-alpha-2: .10;
+  --lg-alpha-3: .06;
+}
+
+/* Mobile: giảm blur kính để vuốt mượt hơn, vẫn giữ liquid glass */
+@media (max-width: 768px) {
+  #sidebar .btn-base,
+  #doorBtn,
+  #svBtn,
+  #cupBtn,
+  #menuBtn {
+    -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+    backdrop-filter: blur(8px) saturate(130%) !important;
+  }
+}
+
+/* Tôn trọng người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  #sidebar .btn-base,
+  #doorBtn,
+  #svBtn,
+  #cupBtn,
+  #menuBtn {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   APP SHELL + A11Y (bottom nav / focus / touch target)
+   Biến màu --ui-* nằm trong tokens.css.
+   ========================================================= */
+
+/* Viền focus rõ ràng khi dùng bàn phím (không dùng outline:none trần) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 70%, white);
+  outline-offset: 2px;
+  box-shadow: var(--focus);
+}
+
+/* Biểu tượng SVG inline thay Font Awesome */
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex: none;
+}
+.icon-slot { display: inline-flex; align-items: center; justify-content: center; }
+.spinner {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  vertical-align: -0.125em;
+  animation: app-spin 0.75s linear infinite;
+}
+@keyframes app-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 1.6s; }
+}
+
+/* Vùng chạm tối thiểu 44px cho các nút/ô điều khiển chính */
+.btn, .btn-base, .btn-export, .filter-btn, .top-link, .back, .btn-sm,
+.refresh-btn, .approve-btn, .reject-btn, .delete-btn, .btn-trash,
+.btn-confirm-delete, .btn-cancel-select, .theme-choice, .google-btn,
+.auth-blocking-btn, .rank-tab, button.primary, button.danger,
+.icon-btn, .cup-btn, #menuBtn {
+  min-height: 44px;
+}
+.icon-btn, .cup-btn, #menuBtn, .theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Tailwind text-xs (12px) → tối thiểu 13px để dễ đọc trên điện thoại */
+.text-xs {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+/* Thanh điều hướng dưới cùng (chỉ điện thoại) */
+.app-bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: var(--ui-nav-bg);
+  border-top: 1px solid var(--ui-nav-border);
+  box-shadow: var(--ui-nav-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.app-bottom-nav .app-nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 12px;
+  color: var(--ui-nav-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.app-bottom-nav .app-nav-item i,
+.app-bottom-nav .app-nav-item .icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+  line-height: 1;
+}
+
+.app-bottom-nav .app-nav-item.active {
+  color: var(--ui-nav-active);
+  background: color-mix(in srgb, var(--ui-primary) 12%, transparent);
+}
+
+.app-bottom-nav .app-nav-item:hover,
+.app-bottom-nav .app-nav-item:focus-visible {
+  background: color-mix(in srgb, var(--ui-primary) 10%, transparent);
+  color: var(--ui-nav-active);
+}
+
+@media (max-width: 767.98px) {
+  .app-bottom-nav {
+    display: flex;
+  }
+  body.has-app-nav {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  /* Toast không bị thanh điều hướng che */
+  #uiToastHost {
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+}

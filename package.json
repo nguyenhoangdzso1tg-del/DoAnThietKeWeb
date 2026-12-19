@@ -1,0 +1,20 @@
+{
+  "name": "quan-li-vi-pham",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA quản lý vi phạm — Firebase 9 (ESM CDN), không dùng framework",
+  "scripts": {
+    "build:icons": "node scripts/gen-icons.mjs",
+    "build:version": "node scripts/gen-version.mjs",
+    "migrate:firebase": "node scripts/migrate-firebase.mjs",
+    "emulators": "firebase emulators:start --only firestore --project webqlvp",
+    "test": "node --test tests/*.test.mjs",
+    "test:rules": "node --test tests/firestore.rules.test.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.10.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-tools": "^14.0.0"
+  }
+}

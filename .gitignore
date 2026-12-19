@@ -1,0 +1,12 @@
+# Dữ liệu sinh viên — KHÔNG được đưa lên host tĩnh
+students.json
+students1.json
+
+# Công cụ upload/xóa chỉ dùng nội bộ
+upload-students.html
+xoa-students.html
+gan-coso.html
+
+# File build / phụ
+node_modules/
+*.log
