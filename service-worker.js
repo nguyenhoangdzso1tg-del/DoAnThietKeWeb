@@ -10,6 +10,8 @@ const ASSETS = [
   "./index-auth.js",
   "./index-main.js",
   "./index-ranking.js",
+  "./student-eval.js",
+  "./student-eval.css",
   "./login.html",
   "./login.css",
   "./tokens.css",

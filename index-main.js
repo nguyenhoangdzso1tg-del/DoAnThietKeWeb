@@ -983,6 +983,15 @@ function initIndexMain() {
     mobileNavOff();
     openRanking();
   });
+  on("helpBtn", "click", () => {
+    mobileNavOff();
+    import("./student-eval.js")
+      .then((mod) => mod.openStudentEval())
+      .catch((e) => {
+        console.error("Không mở được bảng đánh giá sinh viên:", e);
+        notify("Không mở được bảng đánh giá sinh viên.", "error");
+      });
+  });
 }
 
 initIndexMain();

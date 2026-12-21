@@ -20,11 +20,13 @@ import {
   ROLE_LABEL,
   DEFAULT_AVATAR
 } from "./app-auth.js";
+import { markProfileOnline } from "./presence.js";
 
 const profile = await requireApproved({ requireCoso: false });
 if (!profile) {
   // requireApproved đã chuyển trang / hiện thông báo
 } else {
+  markProfileOnline(profile);
   init(profile);
 }
 

@@ -18,6 +18,7 @@ import {
   HARD_ADMIN_EMAIL,
   isHardAdminProfile
 } from "./app-auth.js";
+import { markOnline, listenPresence, isPresenceOnline } from "./presence.js";
 
 const profile = await requireApproved({
   requireRole: ["admin"],
@@ -26,6 +27,9 @@ const profile = await requireApproved({
 
 let allUsers = [];
 let loading = false;
+let presenceByUser = new Map();
+let stopPresenceListener = null;
+let presenceRefreshTimer = null;
 
 function ask(message, options) {
   if (typeof window.uiConfirm === "function") return window.uiConfirm(message, options);
@@ -54,6 +58,8 @@ if (profile) {
 }
 
 function init() {
+  initPresence();
+
   refreshBtn.addEventListener("click", loadUsers);
   searchInput.addEventListener("input", render);
   filterStatus.addEventListener("change", render);
@@ -154,6 +160,49 @@ function init() {
   });
 
   loadUsers();
+}
+
+/* ---------- Trạng thái online (chấm xanh / xám trên avatar) ---------- */
+function initPresence() {
+  const userId = profile.id || (window.currentUser && window.currentUser.uid) || "";
+  const coso = profile.coso || FIREBASE_CAMPUS;
+  const displayName = String(profile.displayName || profile.email || "").trim() || "Quản trị viên";
+
+  markOnline(userId, displayName, coso);
+
+  if (stopPresenceListener) stopPresenceListener();
+  stopPresenceListener = listenPresence(coso, (list) => {
+    presenceByUser = new Map(list.map((item) => [item.userId, item.lastSeen]));
+    updatePresenceDots();
+  });
+
+  // Tự làm mới chấm online/offline khi không có snapshot mới (hết hạn 5 phút).
+  if (!presenceRefreshTimer) {
+    presenceRefreshTimer = setInterval(updatePresenceDots, 30000);
+  }
+}
+
+function presenceDotHtml(u) {
+  const online = isPresenceOnline(presenceByUser.get(u.id));
+  const label = online ? "Đang online" : "Ngoại tuyến";
+  return (
+    '<span class="presence-dot ' + (online ? "is-online" : "is-offline") + '"' +
+      ' data-presence-uid="' + escapeAttr(u.id) + '"' +
+      ' role="img" aria-label="' + label + '" title="' + label + '"></span>'
+  );
+}
+
+function updatePresenceDots() {
+  const now = Date.now();
+  document.querySelectorAll(".presence-dot[data-presence-uid]").forEach((dot) => {
+    const uid = dot.getAttribute("data-presence-uid");
+    const online = isPresenceOnline(presenceByUser.get(uid), now);
+    dot.classList.toggle("is-online", online);
+    dot.classList.toggle("is-offline", !online);
+    const label = online ? "Đang online" : "Ngoại tuyến";
+    dot.title = label;
+    dot.setAttribute("aria-label", label);
+  });
 }
 
 /* ---------- Tải dữ liệu ---------- */
@@ -337,15 +386,19 @@ function cardHtml(u) {
   return (
     '<div class="user-card ' + st + '" data-uid="' + escapeAttr(u.id) + '">' +
       '<div class="user-main">' +
-        '<img class="u-avatar" src="' + escapeAttr(u.photoURL || DEFAULT_AVATAR) + '" alt="Avatar">' +
+        '<span class="u-avatar-wrap">' +
+          '<img class="u-avatar" src="' + escapeAttr(u.photoURL || DEFAULT_AVATAR) + '" alt="Avatar">' +
+          presenceDotHtml(u) +
+        "</span>" +
         '<div class="u-info">' +
           '<div class="u-name">' +
             '<div class="u-tags">' + statusTag + selfTag + lockedTag + guestTag + '</div>' +
             '<div class="u-display-name">' + escapeHtml(u.displayName || "Người dùng") + '</div>' +
           "</div>" +
-          // ⭐ Ẩn email của Admin tối cao (tránh người lạ tìm qua Gmail)
-          (hard && !isSelf 
-            ? '<div class="u-email">Email: (ẩn để bảo mật)</div>' 
+          // ⭐ Không hiển thị dòng email của Admin tối cao với bất kỳ ai
+          // (tránh admin thường nhìn thấy, kể cả dòng "ẩn để bảo mật").
+          (hard
+            ? ""
             : '<div class="u-email">' + escapeHtml(u.email || "(không có email)") + "</div>") +
           '<div class="u-meta">Tạo lúc: ' + escapeHtml(formatTime(u.createdAt)) +
             " · UID: " + escapeHtml(u.id.slice(0, 10)) + "…" +

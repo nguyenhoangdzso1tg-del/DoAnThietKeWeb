@@ -6,6 +6,7 @@ import {
   applyProfileUI
 } from "./app-auth.js";
 import { loadXlsx } from "./excel.js";
+import { markProfileOnline } from "./presence.js";
 import {
   collection,
   onSnapshot,
@@ -27,6 +28,9 @@ if (!profile) {
   // requireApproved đã chuyển trang hoặc hiện thông báo — dừng module tại đây
   await new Promise(() => {});
 }
+
+// Đánh dấu đang online (hiện chấm xanh trong danh sách quản trị)
+markProfileOnline(profile);
 
 /* ===== CƠ SỞ (Chu Văn An / Mạc Cửu) — mọi truy vấn đều lọc theo cơ sở ===== */
 const CFG = window.APP_CONFIG || {};

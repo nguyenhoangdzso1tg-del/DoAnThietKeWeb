@@ -44,23 +44,26 @@ function pushPresence(merge) {
 
 /* ===== ĐÁNH DẤU ĐANG ONLINE ===== */
 export async function markOnline(userId, displayName, coso) {
-  if (!userId || !displayName || !coso) {
+  const uid = String(userId || "").trim();
+  const name = String(displayName || "").trim().slice(0, 60);
+  const campus = String(coso || "").trim();
+  if (!uid || !name || !campus) {
     console.warn("⚠️ Thiếu thông tin để đánh dấu online");
     return null;
   }
 
-  myPresenceRef = doc(db, "presence", userId);
-  presenceInfo = { userId, displayName, coso };
+  myPresenceRef = doc(db, "presence", uid);
+  presenceInfo = { userId: uid, displayName: name, coso: campus };
 
   try {
     await setDoc(myPresenceRef, {
-      userId,
-      displayName,
-      coso,
+      userId: uid,
+      displayName: name,
+      coso: campus,
       lastSeen: Date.now()
     });
 
-    console.log("✅ Đã đánh dấu online:", displayName);
+    console.log("✅ Đã đánh dấu online:", name);
 
     if (heartbeatInterval) clearInterval(heartbeatInterval);
     heartbeatInterval = setInterval(() => pushPresence(true), HEARTBEAT_MS);
@@ -111,6 +114,71 @@ function cleanupPresence() {
   }
 }
 
+/* ===== XÁC ĐỊNH DANH TÍNH TỪ PROFILE ===== */
+function resolveProfileIdentity(profile) {
+  const userId = String((profile && (profile.id || profile.uid)) || "").trim();
+  const coso = String((profile && profile.coso) || "").trim();
+  const rawName = String(
+    (profile && (profile.displayName || profile.email)) || "Người dùng"
+  ).trim();
+  return { userId, coso, displayName: (rawName || "Người dùng").slice(0, 60) };
+}
+
+/* ===== ĐÁNH DẤU ONLINE TỪ PROFILE (trang không cần badge) ===== */
+export async function markProfileOnline(profile) {
+  const { userId, displayName, coso } = resolveProfileIdentity(profile);
+  if (!userId || !coso) {
+    console.warn("⚠️ Profile thiếu uid hoặc cơ sở để đánh dấu online");
+    return null;
+  }
+  return markOnline(userId, displayName, coso);
+}
+
+/* ===== KIỂM TRA MỘT LASTSEEN CÒN ONLINE KHÔNG ===== */
+export function isPresenceOnline(lastSeen, now = Date.now()) {
+  const ts = Number(lastSeen) || 0;
+  return ts > 0 && now - ts < ONLINE_WINDOW_MS;
+}
+
+/* ===== LẮNG NGHE PRESENCE (tất cả, gồm cả chính mình, kèm lastSeen) ===== */
+export function listenPresence(coso, callback) {
+  const campus = String(coso || "").trim();
+  if (!campus) {
+    console.warn("⚠️ Thiếu coso để lắng nghe presence");
+    return null;
+  }
+
+  const q = query(
+    collection(db, "presence"),
+    where("coso", "==", campus)
+  );
+
+  const unsub = onSnapshot(q,
+    (snapshot) => {
+      const list = [];
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data() || {};
+        const userId = String(data.userId || docSnap.id || "").trim();
+        if (!userId) return;
+        list.push({
+          userId,
+          displayName: data.displayName || "",
+          coso: data.coso || campus,
+          lastSeen: Number(data.lastSeen) || 0
+        });
+      });
+      if (callback) callback(list);
+    },
+    (error) => {
+      console.warn("❌ Lỗi lắng nghe presence:", error);
+    }
+  );
+
+  return () => {
+    unsub();
+  };
+}
+
 /* ===== LẮNG NGHE AI ĐANG ONLINE ===== */
 export function listenOnlineUsers(coso, currentUserId, callback) {
   if (!coso) {
@@ -129,10 +197,10 @@ export function listenOnlineUsers(coso, currentUserId, callback) {
       const onlineUsers = [];
 
       snapshot.forEach(doc => {
-        const data = doc.data();
-        
+        const data = doc.data() || {};
+
         // Chỉ tính online nếu lastSeen trong 5 phút
-        if (now - data.lastSeen < ONLINE_WINDOW_MS) {
+        if (isPresenceOnline(data.lastSeen, now)) {
           // Không tính chính mình
           if (data.userId !== currentUserId) {
             onlineUsers.push({
@@ -269,17 +337,18 @@ if (!document.getElementById("presence-styles")) {
 
 /* ===== EXPORT HELPER: SETUP TOÀN BỘ ===== */
 export async function setupPresence(profile) {
-  if (!profile || !profile.uid || !profile.displayName || !profile.coso) {
+  const { userId, displayName, coso } = resolveProfileIdentity(profile);
+  if (!userId || !coso) {
     console.warn("⚠️ Profile không đầy đủ để setup presence");
     return;
   }
 
   // Đánh dấu online
-  await markOnline(profile.uid, profile.displayName, profile.coso);
+  await markOnline(userId, displayName, coso);
 
   // Lắng nghe người khác
   if (stopPresenceListener) stopPresenceListener();
-  stopPresenceListener = listenOnlineUsers(profile.coso, profile.uid, (onlineUsers) => {
+  stopPresenceListener = listenOnlineUsers(coso, userId, (onlineUsers) => {
     console.log("👥 Người đang online:", onlineUsers.length);
     renderOnlineUsers("#activeUsersContainer", onlineUsers);
   });

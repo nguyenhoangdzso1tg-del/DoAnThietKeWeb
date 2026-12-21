@@ -192,6 +192,7 @@
   <script type="module">
     import { db } from "./firebase.js";
     import { requireApproved, applyProfileUI } from "./app-auth.js";
+    import { markProfileOnline } from "./presence.js";
     import {
       collection,
       doc,
@@ -221,6 +222,7 @@
     if (!profile) {
       await new Promise(() => {});
     }
+    markProfileOnline(profile);
     applyProfileUI(profile);
 
     function ask(message, options) {

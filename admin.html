@@ -191,6 +191,78 @@
     flex-shrink: 0;
   }
 
+  .u-avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .presence-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    border: 2px solid var(--theme-card, #fff);
+    background: #94a3b8;
+    box-sizing: border-box;
+    transition: background-color .2s ease, box-shadow .2s ease;
+  }
+
+  .u-avatar-wrap .presence-dot {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .presence-dot.is-online {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, .22);
+  }
+
+  .presence-dot.is-offline {
+    background: #94a3b8;
+    box-shadow: none;
+  }
+
+  html[data-theme="dark"] .presence-dot {
+    border-color: var(--theme-card, #1e293b);
+  }
+
+  html[data-theme="dark"] .presence-dot.is-offline {
+    background: #64748b;
+  }
+
+  .presence-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 11px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .presence-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .presence-legend .presence-dot {
+    width: 11px;
+    height: 11px;
+    border-color: rgba(255, 255, 255, .55);
+    box-shadow: none;
+  }
+
+  html[data-theme="dark"] .presence-legend .presence-dot {
+    border-color: rgba(255, 255, 255, .55);
+  }
+
   .u-info { flex: 1; min-width: 190px; }
 
   .u-name {
@@ -434,6 +506,10 @@
       <span class="stat"><span>Chờ duyệt:</span> <b id="statPending">0</b></span>
       <span class="stat"><span>Đã duyệt:</span> <b id="statApproved">0</b></span>
       <span class="stat"><span>Quản trị:</span> <b id="statAdmin">0</b></span>
+    </div>
+    <div class="presence-legend" aria-label="Chú thích trạng thái hoạt động">
+      <span><i class="presence-dot is-online"></i> Đang online</span>
+      <span><i class="presence-dot is-offline"></i> Ngoại tuyến</span>
     </div>
   </div>
 

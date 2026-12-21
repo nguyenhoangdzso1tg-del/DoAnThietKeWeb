@@ -2,6 +2,7 @@
    KHỞI TẠO TRANG NHẬP — xác thực rồi mới tải dữ liệu
    ========================================================= */
 import { requireApproved, applyProfileUI, DEFAULT_AVATAR } from "./app-auth.js";
+import { markProfileOnline } from "./presence.js";
 import { loadStudents } from "./index-main.js";
 
 const app = document.getElementById("app");
@@ -9,6 +10,9 @@ const profile = await requireApproved();
 
 if (profile) {
   app.classList.remove("hidden");
+
+  // Đánh dấu đang online (hiện chấm xanh trong danh sách quản trị)
+  markProfileOnline(profile);
 
   // Hiện avatar + ẩn/hiện nút theo quyền (admin / quản lí / người dùng)
   applyProfileUI(profile);

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xóa toàn bộ sinh viên</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme-init.js"></script>
+  <script src="icons.js"></script>
+  <style>
+    body { font-family: system-ui; max-width: 520px; margin: 40px auto; padding: 20px; }
+    button {
+      background: #dc2626; color: white; border: none;
+      padding: 12px 20px; border-radius: 8px; font-size: 15px; cursor: pointer;
+    }
+    button:disabled { background: #94a3b8; }
+    #log {
+      margin-top: 16px; padding: 12px; background: #f1f5f9;
+      border-radius: 8px; white-space: pre-wrap; max-height: 320px; overflow: auto;
+    }
+    .ok { color: #059669; }
+    .err { color: #dc2626; }
+    html[data-theme="dark"] body { background: #0b1220; color: #e5edf7; }
+    html[data-theme="dark"] #log { background: #111c2e; color: #e5edf7; }
+    html[data-theme="dark"] button:disabled { background: #334155; }
+  </style>
+  <script src="ui.js"></script>
+</head>
+<body>
+  <h1>Xóa toàn bộ sinh viên</h1>
+  <p><b>Cảnh báo:</b> Xóa hết collection <code>students</code>. Không hoàn tác được.<br>
+  Vi phạm (violations) <b>không</b> bị xóa.</p>
+  <button id="btn">Xóa hết SV</button>
+  <div id="log">Chưa chạy...</div>
+
+  <script type="module">
+    import { db } from "./firebase.js";
+    import { requireApproved } from "./app-auth.js";
+    import { markProfileOnline } from "./presence.js";
+    import { rebuildStudentTree } from "./student-data.js";
+    import {
+      collection, getDocs, writeBatch, doc
+    } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+    /* Chỉ admin được chạy công cụ này */
+    const profile = await requireApproved({ requireCoso: false, requireRole: ["admin"] });
+    if (!profile) {
+      await new Promise(() => {});
+    }
+    markProfileOnline(profile);
+
+    const logEl = document.getElementById("log");
+    const btn = document.getElementById("btn");
+
+    function log(msg, cls = "") {
+      const d = document.createElement("div");
+      if (cls) d.className = cls;
+      d.textContent = msg;
+      logEl.appendChild(d);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    btn.onclick = async () => {
+      const ok = typeof window.uiConfirm === "function"
+        ? await window.uiConfirm("XÓA HẾT sinh viên trên Firebase?\nKhông hoàn tác được.", {
+            title: "Xóa toàn bộ sinh viên", okText: "Xóa tất cả", danger: true
+          })
+        : window.confirm("XÓA HẾT sinh viên trên Firebase?\nKhông hoàn tác được.");
+      if (!ok) return;
+      btn.disabled = true;
+      logEl.innerHTML = "";
+      try {
+        log("Đang đọc danh sách...");
+        const snap = await getDocs(collection(db, "students"));
+        const ids = snap.docs.map(d => d.id);
+        log("Tổng cần xóa: " + ids.length);
+
+        if (ids.length === 0) {
+          log("Không còn SV nào.", "ok");
+        } else {
+          const BATCH = 400;
+          let done = 0;
+          for (let i = 0; i < ids.length; i += BATCH) {
+            const chunk = ids.slice(i, i + BATCH);
+            const batch = writeBatch(db);
+            for (const id of chunk) {
+              batch.delete(doc(db, "students", id));
+            }
+            await batch.commit();
+            done += chunk.length;
+            log("Đã xóa: " + done + " / " + ids.length);
+          }
+          log("XONG. Collection students đã trống.", "ok");
+          log("Bước tiếp: mở upload-students.html và upload file JSON mới.", "ok");
+        }
+        log("Đang cập nhật cây khoa/khóa/lớp (meta/studentTree)...");
+        await rebuildStudentTree(); // xóa cache tìm kiếm/lớp cũ + cây khớp dữ liệu mới
+        log("Đã cập nhật cây khoa/khóa/lớp.", "ok");
+      } catch (e) {
+        console.error(e);
+        log("LỖI: " + (e.message || e), "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
